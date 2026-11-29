@@ -169,9 +169,9 @@
     <div class="topbar">
       <h2>Get started</h2>
       <div class="topbar-row">
-        <div><a href="https://www.npmjs.com/package/kucing-tts" target="_blank" rel="noopener">npm latest ↗</a> · <a href="https://huggingface.co/spaces/Suarify/kucing-tts-web" target="_blank" rel="noopener">HF Space ↗</a></div>
+        <div><a href="https://www.npmjs.com/package/@suarify/kucing-tts" target="_blank" rel="noopener">npm latest ↗</a> · <a href="https://huggingface.co/spaces/Suarify/kucing-tts-web" target="_blank" rel="noopener">HF Space ↗</a></div>
         <div class="install">
-          <code id="installCmd">npm i kucing-tts</code>
+          <code id="installCmd">npm i @suarify/kucing-tts</code>
           <button id="copyInstall">Copy</button>
         </div>
       </div>
@@ -451,9 +451,9 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
       $('loadOverlay').hidden = true;
       $('pagesNote').hidden = false;
       for (const id of ['text', 'voice', 'version', 'speed', 'style', 'generate']) $(id).disabled = true;
-      $('inlineLoad').textContent = 'Open HF Space';
+      $('inlineLoad').textContent = 'Load model';
       $('loadStatus').textContent = 'Static-host mode';
-      log('Static-host mode - open the HF Kucing Space link below for live audio.');
+      $('log').textContent = 'Static-host mode: local ONNX cannot run here. Use the HF Space link below for live audio.';
     }
 
     // Always start in light mode; the toggle only changes the current session.
@@ -689,6 +689,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
     $('inlineLoad').addEventListener('click', () => {
       if (IS_PAGES) {
         $('pagesNote').hidden = false;
+        log('Local ONNX cannot run on GitHub Pages. Open the HF Kucing Space link below.');
         document.querySelector('.reflinks a').focus();
         return;
       }
