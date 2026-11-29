@@ -1,7 +1,7 @@
-# kucing-tts
+# @suarify/kucing-tts
 
-[![npm version](https://img.shields.io/npm/v/kucing-tts)](https://www.npmjs.com/package/kucing-tts)
-[![license](https://img.shields.io/npm/l/kucing-tts)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/@suarify/kucing-tts)](https://www.npmjs.com/package/@suarify/kucing-tts)
+[![license](https://img.shields.io/npm/l/@suarify/kucing-tts)](LICENSE)
 
 **Kucing TTS** — lightweight Malay text-to-speech voices for **browsers and Node.js**.
 
@@ -15,7 +15,7 @@ Original demo: [Kucing TTS Hugging Face Space](https://huggingface.co/spaces/Sua
 ## Install
 
 ```bash
-npm i kucing-tts
+npm i @suarify/kucing-tts
 ```
 
 Node 20+ for server-side use.
@@ -23,7 +23,7 @@ Node 20+ for server-side use.
 ## Quick start
 
 ```js
-import { speak } from 'kucing-tts';
+import { speak } from '@suarify/kucing-tts';
 
 const { wav, sampleRate } = await speak(
   'Assalamualaikum, selamat pagi! Boleh saya bantu encik?',
@@ -40,7 +40,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();
 ### Streaming
 
 ```js
-import { stream, concatFloat32, encodeWav, SAMPLE_RATE } from 'kucing-tts';
+import { stream, concatFloat32, encodeWav, SAMPLE_RATE } from '@suarify/kucing-tts';
 
 const chunks = [];
 for await (const pcm of stream('Selamat pagi, boleh saya bantu?', { voice: 'omar' })) {
@@ -52,7 +52,7 @@ const wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);
 ### Expression styles (Seri model)
 
 ```js
-import { speak, EXP_STYLES } from 'kucing-tts';
+import { speak, EXP_STYLES } from '@suarify/kucing-tts';
 
 const { wav } = await speak('Selamat malam, ini ujian.', {
   voice: 'seri',

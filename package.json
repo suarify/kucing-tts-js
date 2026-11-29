@@ -1,5 +1,5 @@
 {
-  "name": "kucing-tts",
+  "name": "@suarify/kucing-tts",
   "version": "0.1.0",
   "description": "Kucing TTS — lightweight Malay text-to-speech voices with expression, for browsers and Node.js, powered by transformers.js and Suarify ONNX models",
   "type": "module",

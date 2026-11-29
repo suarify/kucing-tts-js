@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>kucing-tts — client-side test</title>
+  <title>@suarify/kucing-tts — client-side test</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -118,7 +118,7 @@
     <header class="hero">
       <img src="./chick_animation.gif" alt="Animated Kecil chick logo" />
       <div>
-        <p class="eyebrow">kucing-tts</p>
+        <p class="eyebrow">@suarify/kucing-tts</p>
         <h1>Kucing TTS browser test</h1>
         <p class="sub">Malay text to speech, fully on your device. No API key, no server.</p>
       </div>
@@ -134,7 +134,7 @@
         </div>
       </div>
       <div class="quickstart">
-        <pre><code id="quickCode">import { speak } from 'kucing-tts';
+        <pre><code id="quickCode">import { speak } from '@suarify/kucing-tts';
 
 const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'yati' });
 new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</code></pre>
@@ -233,7 +233,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         <div class="snippet">
           <div class="snippet-head"><h3>Basic start — load + play with stream</h3><div class="head-actions"><button class="try" data-run="code-basic">Try it</button><button class="copy" data-code="code-basic">Copy</button></div></div>
           <p class="purpose">Loads the default model on first use, streams Malay text, joins the PCM chunks and plays the result — the most common integration.</p>
-          <pre><code id="code-basic">import { stream, concatFloat32, encodeWav, SAMPLE_RATE } from 'kucing-tts';
+          <pre><code id="code-basic">import { stream, concatFloat32, encodeWav, SAMPLE_RATE } from '@suarify/kucing-tts';
 
 const chunks = [];
 for await (const pcm of stream('Selamat pagi, boleh saya bantu?', { voice: 'yati' })) {
@@ -247,7 +247,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         <div class="snippet">
           <div class="snippet-head"><h3>listVoices() / listVersions()</h3><div class="head-actions"><button class="try" data-run="code-list">Try it</button><button class="copy" data-code="code-list">Copy</button></div></div>
           <p class="purpose">Returns every speaker and published version so you can build voice/version selectors.</p>
-          <pre><code id="code-list">import { listVoices, listVersions } from 'kucing-tts';
+          <pre><code id="code-list">import { listVoices, listVersions } from '@suarify/kucing-tts';
 
 const speakers = listVoices();
 const yatiVersions = listVersions('yati');
@@ -257,7 +257,7 @@ const everyVersion = listVersions();</code></pre>
         <div class="snippet">
           <div class="snippet-head"><h3>downloadWav()</h3><div class="head-actions"><button class="try" data-run="code-download">Try it</button><button class="copy" data-code="code-download">Copy</button></div></div>
           <p class="purpose">Saves rendered audio as a .wav file from a browser.</p>
-          <pre><code id="code-download">import { speak, downloadWav } from 'kucing-tts';
+          <pre><code id="code-download">import { speak, downloadWav } from '@suarify/kucing-tts';
 
 const { wav } = await speak('Selamat pagi.');
 downloadWav(wav, { filename: 'selamat-pagi.wav' });</code></pre>
@@ -266,7 +266,7 @@ downloadWav(wav, { filename: 'selamat-pagi.wav' });</code></pre>
         <div class="snippet">
           <div class="snippet-head"><h3>loadTTS()</h3><div class="head-actions"><button class="try" data-run="code-load">Try it</button><button class="copy" data-code="code-load">Copy</button></div></div>
           <p class="purpose">Initializes and caches a model instance for repeated synthesis.</p>
-          <pre><code id="code-load">import { loadTTS, VOICE_VERSIONS } from 'kucing-tts';
+          <pre><code id="code-load">import { loadTTS, VOICE_VERSIONS } from '@suarify/kucing-tts';
 
 const tts = await loadTTS({
   voice: 'michael',
@@ -278,7 +278,7 @@ const tts = await loadTTS({
         <div class="snippet">
           <div class="snippet-head"><h3>speak()</h3><div class="head-actions"><button class="try" data-run="code-speak">Try it</button><button class="copy" data-code="code-speak">Copy</button></div></div>
           <p class="purpose">Synthesizes a whole sentence at once and returns Float32 PCM plus a ready WAV.</p>
-          <pre><code id="code-speak">import { speak } from 'kucing-tts';
+          <pre><code id="code-speak">import { speak } from '@suarify/kucing-tts';
 
 const { audio, sampleRate, wav } = await speak('Selamat pagi.', {
   voice: 'nicole', version: 'v0.2 (latest)', speed: 1,
@@ -288,7 +288,7 @@ const { audio, sampleRate, wav } = await speak('Selamat pagi.', {
         <div class="snippet">
           <div class="snippet-head"><h3>stream()</h3><div class="head-actions"><button class="try" data-run="code-stream">Try it</button><button class="copy" data-code="code-stream">Copy</button></div></div>
           <p class="purpose">Yields audio piece by piece so playback can start before the whole sentence is rendered.</p>
-          <pre><code id="code-stream">import { stream, SAMPLE_RATE } from 'kucing-tts';
+          <pre><code id="code-stream">import { stream, SAMPLE_RATE } from '@suarify/kucing-tts';
 
 for await (const pcm of stream('Assalamualaikum, ini ujian.', { voice: 'firdaus' })) {
   playChunk(pcm, SAMPLE_RATE);
@@ -298,7 +298,7 @@ for await (const pcm of stream('Assalamualaikum, ini ujian.', { voice: 'firdaus'
         <div class="snippet">
           <div class="snippet-head"><h3>speakPCM()</h3><div class="head-actions"><button class="try" data-run="code-pcm">Try it</button><button class="copy" data-code="code-pcm">Copy</button></div></div>
           <p class="purpose">Collects a stream into raw Float32Array PCM without encoding a WAV.</p>
-          <pre><code id="code-pcm">import { speakPCM } from 'kucing-tts';
+          <pre><code id="code-pcm">import { speakPCM } from '@suarify/kucing-tts';
 
 const { audio, sampleRate } = await speakPCM('Harganya RM12.50 ya.');</code></pre>
         </div>
@@ -306,7 +306,7 @@ const { audio, sampleRate } = await speakPCM('Harganya RM12.50 ya.');</code></pr
         <div class="snippet">
           <div class="snippet-head"><h3>encodeWav() / concatFloat32()</h3><div class="head-actions"><button class="try" data-run="code-wav">Try it</button><button class="copy" data-code="code-wav">Copy</button></div></div>
           <p class="purpose">Concatenates PCM chunks and encodes them as 16-bit mono WAV.</p>
-          <pre><code id="code-wav">import { encodeWav, concatFloat32, SAMPLE_RATE } from 'kucing-tts';
+          <pre><code id="code-wav">import { encodeWav, concatFloat32, SAMPLE_RATE } from '@suarify/kucing-tts';
 
 const audio = concatFloat32([new Float32Array(24000), new Float32Array(12000)]);
 const wav = encodeWav(audio, SAMPLE_RATE);</code></pre>
@@ -315,7 +315,7 @@ const wav = encodeWav(audio, SAMPLE_RATE);</code></pre>
         <div class="snippet">
           <div class="snippet-head"><h3>createG2P() / normalize()</h3><div class="head-actions"><button class="try" data-run="code-g2p">Try it</button><button class="copy" data-code="code-g2p">Copy</button></div></div>
           <p class="purpose">Normalizes Malay text and converts it to phonemes and token ids (the model front end).</p>
-          <pre><code id="code-g2p">import { normalize, createG2P } from 'kucing-tts';
+          <pre><code id="code-g2p">import { normalize, createG2P } from '@suarify/kucing-tts';
 
 const text = normalize('Harga RM12.50, 3 hari lepas.');
 const g2p = createG2P();
@@ -326,7 +326,7 @@ const ids = g2p.tokens(phonemes);</code></pre>
         <div class="snippet">
           <div class="snippet-head"><h3>Kucing — lower-level class</h3><div class="head-actions"><button class="try" data-run="code-class">Try it</button><button class="copy" data-code="code-class">Copy</button></div></div>
           <p class="purpose">Lower-level model class for direct control of phonemizing, synthesis and streaming.</p>
-          <pre><code id="code-class">import { Kucing } from 'kucing-tts';
+          <pre><code id="code-class">import { Kucing } from '@suarify/kucing-tts';
 
 const tts = await Kucing.load({ model: 'Suarify/kucing-tts-elena-0.1' });
 const { audio, sampleRate } = await tts.speak('Selamat malam.');</code></pre>
@@ -335,7 +335,7 @@ const { audio, sampleRate } = await tts.speak('Selamat malam.');</code></pre>
         <div class="snippet">
           <div class="snippet-head"><h3>Node.js server-side</h3><div class="head-actions"><button class="try" data-run="code-node">Try it</button><button class="copy" data-code="code-node">Copy</button></div></div>
           <p class="purpose">Server-side Node 20+ usage; writes the WAV with node:fs.</p>
-          <pre><code id="code-node">import { speak } from 'kucing-tts';
+          <pre><code id="code-node">import { speak } from '@suarify/kucing-tts';
 import { writeFileSync } from 'node:fs';
 
 const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'yati' });
@@ -345,7 +345,7 @@ writeFileSync('out.wav', Buffer.from(wav));</code></pre>
         <div class="snippet">
           <div class="snippet-head"><h3>applyEffects() — with live preview</h3><div class="head-actions"><button class="try" data-run="code-fx">Try it</button><button class="copy" data-code="code-fx">Copy</button></div></div>
           <p class="purpose">Applies the HF Space effect chain — tone, exciter, doubling/chorus, echo, room and limiter — to audio.</p>
-          <pre><code id="code-fx">import { speak, applyEffects } from 'kucing-tts';
+          <pre><code id="code-fx">import { speak, applyEffects } from '@suarify/kucing-tts';
 
 const { audio, sampleRate } = await speak('Selamat malam.', {
   voice: 'yati', effects: { preset: 'Warm + presence' },
@@ -514,7 +514,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     }
     function updateFxCode() {
       const literal = effectsLiteral();
-      const code = `import { speak, applyEffects } from 'kucing-tts';
+      const code = `import { speak, applyEffects } from '@suarify/kucing-tts';
 
 const { audio, sampleRate } = await speak('Selamat malam.', {
   voice: '${$('voice').value}',
