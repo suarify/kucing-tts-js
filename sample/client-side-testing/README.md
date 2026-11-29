@@ -1,0 +1,24 @@
+# Client-side testing
+
+A zero-build browser page that imports the package source directly and checks the full feature set.
+
+## UI flow
+
+1. **Try It** and **Available voices & versions** are collapsed by default. Opening **Try It** automatically starts loading the model.
+2. Pick Elena, Omar, Gary, Eda or the **Seri** expression model. Expression styles appear in the dropdown and are passed as `style` to the engine.
+3. Use **Generate audio**: stream is on by default; uncheck for buffered `speak()`. Audio autoplays with a waveform, duration and download button.
+4. **Effects** uses the same knobs/presets as the Hugging Face Space. **Sample code** shows copyable, tryable snippets that follow your settings.
+
+The header uses the animated chick GIF and the mid-page brand strip links to the original Kucing TTS Hugging Face Space.
+
+## Run
+
+From this folder, serve over HTTP (ES modules and import maps do not work from `file://`):
+
+```bash
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000/sample/client-side-testing/>.
+
+The import map maps `@huggingface/transformers` to its jsDelivr ESM build, so no bundler is needed.
