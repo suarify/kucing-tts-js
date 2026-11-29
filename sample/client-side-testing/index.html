@@ -184,7 +184,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </div>
     </div>
 
-    <details id="tryDetails" class="card">
+    <details id="tryDetails" class="card" open>
       <summary>Try It</summary>
       <div class="details-body">
       <div class="text-wrap">
@@ -232,6 +232,11 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
           <div id="fxWidget" class="fx-grid"></div>
         </div>
       </details>
+
+      <div class="generate-row">
+        <button id="inlineLoad" class="primary">Load model</button>
+        <span id="loadStatus" class="muted">Not loaded</span>
+      </div>
 
       <div class="generate-row">
         <label class="check"><input id="useStream" type="checkbox" checked /> Stream (recommended)</label>
@@ -446,6 +451,8 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
       $('loadOverlay').hidden = true;
       $('pagesNote').hidden = false;
       for (const id of ['text', 'voice', 'version', 'speed', 'style', 'generate']) $(id).disabled = true;
+      $('inlineLoad').textContent = 'Open HF Space';
+      $('loadStatus').textContent = 'Static-host mode';
       log('Static-host mode - open the HF Kucing Space link below for live audio.');
     }
 
@@ -630,11 +637,17 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         $('style').disabled = false;
         $('generate').disabled = false;
         $('loadOverlay').hidden = true;
+        $('inlineLoad').textContent = 'Model ready';
+        $('inlineLoad').disabled = true;
+        $('loadStatus').textContent = model;
         log(`Model ready: ${model}`);
       } catch (e) {
         overlayLog(`ERROR: ${e.message}`);
         $('overlayLoad').disabled = false;
         $('overlayLoad').textContent = 'Try loading again';
+        $('inlineLoad').disabled = false;
+        $('inlineLoad').textContent = 'Try loading again';
+        $('loadStatus').textContent = 'Load failed - see HF Space link';
         $('hfFallback').hidden = false;
       } finally {
         loadingModel = false;
@@ -651,6 +664,9 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       $('loadOverlay').hidden = !$('tryDetails').open;
       $('overlayLoad').disabled = false;
       $('overlayLoad').textContent = 'Load model';
+      $('inlineLoad').disabled = false;
+      $('inlineLoad').textContent = 'Load model';
+      $('loadStatus').textContent = 'Not loaded';
       overlayLog(reason);
       if ($('tryDetails').open) performLoad();
     }
@@ -669,6 +685,14 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         return;
       }
       performLoad();
+    });
+    $('inlineLoad').addEventListener('click', () => {
+      if (IS_PAGES) {
+        $('pagesNote').hidden = false;
+        document.querySelector('.reflinks a').focus();
+        return;
+      }
+      if (!modelReady) performLoad();
     });
 
     // ---- Generate ----
