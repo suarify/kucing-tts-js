@@ -1,22 +1,24 @@
 @suarify/kucing-tts
 Copyright 2026 Suarify
 
-This package contains JavaScript adapted from the Kucing TTS Hugging Face Space:
+JavaScript adapted from the Kucing TTS Hugging Face Space:
   https://huggingface.co/spaces/Suarify/kucing-tts-web
-  https://huggingface.co/spaces/Suarify/kucing-tts-web/tree/main
-(The Space and this package are licensed under Apache-2.0.)
+The Space and this package are Apache-2.0.
 
-The Malay G2P lexicons are embedded in src/g2p/data.js, ported from the Space.
+ONNX models are downloaded at runtime from Hugging Face and NOT included.
+As of the Space commit "Switch Space to WebGPU-safe 0.2 voices", all voices use
+the 0.2 WebGPU-safe export (no float64 ops, clamped int64 slice bounds):
 
-ONNX models are downloaded at runtime from Hugging Face and are NOT included:
-  Suarify/kucing-tts-elena-0.1      Apache-2.0
-  Suarify/kucing-tts-omar-0.1       Apache-2.0
-  Suarify/kucing-tts-gary-0.1       Apache-2.0
-  Suarify/kucing-tts-eda-0.1        Apache-2.0
-  Suarify/kucing-tts-seri-expression-0.1  Apache-2.0
+  Suarify/kucing-tts-elena-0.2      Apache-2.0
+  Suarify/kucing-tts-omar-0.2       Apache-2.0
+  Suarify/kucing-tts-gary-0.2       Apache-2.0
+  Suarify/kucing-tts-eda-0.2        Apache-2.0
+  Suarify/kucing-tts-gita-0.2       Apache-2.0
+  Suarify/kucing-tts-danial-0.2     Apache-2.0
+  Suarify/kucing-tts-arif-0.2       Apache-2.0
+  Suarify/kucing-tts-seri-0.2       Apache-2.0
+  plus *_expression-0.2 variants    Apache-2.0
 
-The expression model adds f0_scale / energy inputs for the style presets defined
-in EXP_STYLES (sedih, gembira, marah, takut, terkejut, tenang, keliru, kecewa, penat).
-
-Inference uses @huggingface/transformers (Apache-2.0) and ONNX Runtime.
+Expression models accept style tags via f0_scale / energy inputs (EXP_STYLES,
+EXP_EVENTS). Inference uses @huggingface/transformers and ONNX Runtime.
 Built by Suarify — https://suarify.my

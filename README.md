@@ -63,9 +63,11 @@ const { wav } = await speak('Selamat malam, ini ujian.', {
 
 ## Voices
 
+Uses the Space's WebGPU-safe **0.2** ONNX exports (no float64 ops, clamped int64 slice bounds), so it runs in browsers including GitHub Pages.
+
 16 voices from the Space: `elena` (default), `omar`, `gary`, `eda`, `gita`, `danial`, `arif`, `seri`, plus an `_expression` variant of each (`elena_expression`, `omar_expression`, …, `seri_expression`).
 
-Standard voices are named `Suarify/kucing-tts-<name>-0.1`; expression voices are `Suarify/kucing-tts-<name>-expression-0.1`. `listVoices()` and `listVersions()` return the full catalogue with labels, cards and model ids for building selectors.
+Standard voices are named `Suarify/kucing-tts-<name>-0.2` (WebGPU-safe export); expression voices are `Suarify/kucing-tts-<name>-expression-0.2`. `listVoices()` and `listVersions()` return the full catalogue with labels, cards and model ids for building selectors.
 
 Expression voices accept `style` tags such as `sedih`, `gembira`, `marah`, `takut`, `terkejut`, `tenang`, `keliru`, `kecewa`, `penat`, plus events in `EXP_EVENTS` (`ketawa`, `hela`, `nangis`, `tercungap`).
 
@@ -94,6 +96,6 @@ Live demo: [https://suarify.github.io/kucing-tts-js/](https://suarify.github.io/
 
 Node inference uses the native `onnxruntime-node` binding (Node 20+). Call `checkOnnxRuntime()` at startup. Browsers use WASM/WebGPU and need no native runtime.
 
-If a local/static-hosted browser demo fails with a `Mul` kernel error under transformers.js WASM/WebGPU, use the canonical [Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web), which hosts the same models in the supported runtime environment. Non-inference APIs (catalogue, G2P, WAV/effects, runtime checks) work everywhere.
+Earlier `0.1` exports could fail in browsers with a `Mul` kernel error; the `0.2` exports used here are WebGPU-safe and fixed that.
 
 Built by [Suarify](https://suarify.my). Models are Apache-2.0; see [`NOTICE`](NOTICE) for credits.
