@@ -243,8 +243,6 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         <button id="generate" class="primary" disabled>Generate audio</button>
       </div>
 
-      <p id="pagesNote" class="note" hidden>Static-host mode: the ONNX model cannot run here. Open the original Hugging Face Space below for live audio. The code samples still work for reference.</p>
-
       <div id="audioOut" class="audio-out" hidden>
         <canvas id="wave" width="800" height="74"></canvas>
         <div class="audio-meta">
@@ -383,7 +381,7 @@ const ids = g2p.tokens(phonemes);</code></pre>
           <p class="purpose">Lower-level model class for direct control of phonemizing, synthesis and streaming.</p>
           <pre><code id="code-class">import { Kucing } from '@suarify/kucing-tts';
 
-const tts = await Kucing.load({ model: 'Suarify/kucing-tts-elena-0.1' });
+const tts = await Kucing.load({ model: 'Suarify/kucing-tts-elena-0.2' });
 const { audio, sampleRate } = await tts.speak('Selamat malam.');</code></pre>
         </div>
 
@@ -442,20 +440,6 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     let currentWav = null;
     let lastAudio = null;
     let modelReady = false;
-    const IS_PAGES = location.hostname.endsWith('github.io') || new URLSearchParams(location.search).has('pages');
-
-    // GitHub Pages cannot run this ONNX graph locally (JSEP Mul kernel error).
-    // Skip the loader and show the working embedded Space immediately.
-    if (IS_PAGES) {
-      $('tryDetails').open = true;
-      $('loadOverlay').hidden = true;
-      $('pagesNote').hidden = false;
-      for (const id of ['text', 'voice', 'version', 'speed', 'style', 'generate']) $(id).disabled = true;
-      $('inlineLoad').textContent = 'Load model';
-      $('loadStatus').textContent = 'Static-host mode';
-      $('log').textContent = 'Static-host mode: local ONNX cannot run here. Use the HF Space link below for live audio.';
-    }
-
     // Always start in light mode; the toggle only changes the current session.
     document.documentElement.dataset.theme = 'light';
     $('themeToggle').addEventListener('click', () => {
@@ -671,28 +655,11 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       if ($('tryDetails').open) performLoad();
     }
     $('tryDetails').addEventListener('toggle', () => {
-      if (IS_PAGES) {
-        $('loadOverlay').hidden = true;
-        $('pagesNote').hidden = false;
-        return;
-      }
       if (!$('tryDetails').open) $('loadOverlay').hidden = true;
       else if (!modelReady) performLoad();
     });
-    $('overlayLoad').addEventListener('click', () => {
-      if (IS_PAGES) {
-        $('pagesNote').hidden = false;
-        return;
-      }
-      performLoad();
-    });
+    $('overlayLoad').addEventListener('click', performLoad);
     $('inlineLoad').addEventListener('click', () => {
-      if (IS_PAGES) {
-        $('pagesNote').hidden = false;
-        log('Local ONNX cannot run on GitHub Pages. Open the HF Kucing Space link below.');
-        document.querySelector('.reflinks a').focus();
-        return;
-      }
       if (!modelReady) performLoad();
     });
 
@@ -833,11 +800,6 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         btn.disabled = true;
         btn.textContent = 'Running…';
         try {
-          if (IS_PAGES && MODEL_RUNNERS.has(id)) {
-            $('pagesNote').hidden = false;
-            log(`[Try it: ${id}] Open the HF Kucing Space link below for live audio.`);
-            return;
-          }
           if (MODEL_RUNNERS.has(id) && !modelReady) await performLoad();
           log(`[Try it: ${id}]\n${describe(await runners[id]())}`);
         }

@@ -12,8 +12,8 @@ import { chunk } from './g2p/ms_g2p.js';
 import { createG2P, G2P_OPTIONS } from './g2p/index.js';
 
 export const SAMPLE_RATE = 24000;
-export const DEFAULT_MODEL = 'Suarify/kucing-tts-elena-0.1';
-export const EXP_REPO = 'Suarify/kucing-tts-seri-expression-0.1';
+export const DEFAULT_MODEL = 'Suarify/kucing-tts-elena-0.2';
+export const EXP_REPO = 'Suarify/kucing-tts-seri-expression-0.2';
 // f0_scale and energy multipliers used by the expression model in the HF Space.
 export const EXP_STYLES = Object.freeze({
   sedih: [0.88, 0.80], gembira: [1.08, 1.10], marah: [0.95, 1.20],
