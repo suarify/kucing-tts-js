@@ -61,6 +61,8 @@
     .generate-row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:14px; }
     .check { display:flex; align-items:center; gap:7px; font-size:.88rem; color:var(--muted); }
     .check input { width:auto; margin:0; accent-color:var(--accent); }
+    .space-embed { margin-top:16px; }
+    .space-embed iframe { width:100%; height:520px; border:1px solid var(--line); border-radius:12px; background:#fff; }
     .audio-out { margin-top:16px; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
     #wave { width:100%; height:74px; display:block; border-radius:8px; background:var(--card); }
     .audio-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0; }
@@ -116,7 +118,7 @@
 
   <div class="wrap">
     <header class="hero">
-      <img src="./chick_animation.gif" alt="Animated Kecil chick logo" />
+      <img src="./animated-cat.gif" alt="Animated Kucing cat" />
       <div>
         <p class="eyebrow">@suarify/kucing-tts</p>
         <h1>Kucing TTS browser test</h1>
@@ -151,11 +153,12 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         </label>
         <div id="loadOverlay" class="overlay" hidden>
           <div class="overlay-card">
-            <img src="./chick_animation.gif" alt="Animated Kecil chick" />
+            <img src="./animated-cat.gif" alt="Animated Kucing cat" />
             <h2>Load the model</h2>
             <p>Text unlocks when ready · first download ~8.5 MB</p>
             <button id="overlayLoad" class="primary">Load model</button>
             <pre id="overlayLog">Waiting…</pre>
+            <p id="hfFallback" class="note" hidden>Local WASM/WebGPU cannot run this model. Use the working <a href="https://huggingface.co/spaces/Suarify/kucing-tts-web" target="_blank" rel="noopener">HF Space ↗</a>.</p>
           </div>
         </div>
       </div>
@@ -202,6 +205,11 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
           <button id="downloadIcon" class="icon-btn" title="Download WAV" aria-label="Download WAV">⬇</button>
         </div>
         <audio id="player" controls></audio>
+      </div>
+
+      <div id="spaceEmbed" class="space-embed" hidden>
+        <h3>Working demo — Hugging Face Space</h3>
+        <iframe src="https://huggingface.co/spaces/Suarify/kucing-tts-web" title="Kucing TTS Space" loading="eager"></iframe>
       </div>
 
       <h3 style="margin-top:18px">Log</h3>
@@ -541,6 +549,8 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       if (modelReady || loadingModel) return;
       loadingModel = true;
       $('loadOverlay').hidden = !$('tryDetails').open;
+      $('hfFallback').hidden = true;
+      $('spaceEmbed').hidden = true;
       $('overlayLoad').disabled = true;
       $('overlayLoad').textContent = 'Loading…';
       const model = resolveModel($('voice').value, { version: $('version').value });
@@ -566,7 +576,9 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       } catch (e) {
         overlayLog(`ERROR: ${e.message}`);
         $('overlayLoad').disabled = false;
-        $('overlayLoad').textContent = 'Retry';
+        $('overlayLoad').textContent = 'Try loading again';
+        $('hfFallback').hidden = false;
+        $('spaceEmbed').hidden = false;
       } finally {
         loadingModel = false;
       }
@@ -670,35 +682,36 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       if (r.audio) return `${r.audio.length} samples @ ${r.sampleRate} Hz`;
       return JSON.stringify(r, null, 2);
     };
+    const MODEL_RUNNERS = new Set(['code-basic', 'code-download', 'code-load', 'code-speak', 'code-stream', 'code-pcm', 'code-class', 'code-fx']);
     const runners = {
       'code-basic': async () => {
         const chunks = [];
-        for await (const pcm of stream(TEST_TEXT, { voice: 'yati' })) chunks.push(pcm);
+        for await (const pcm of stream(TEST_TEXT, opts())) chunks.push(pcm);
         const audio = concatFloat32(chunks);
         playResult(audio, SAMPLE_RATE);
         return { audio, sampleRate: SAMPLE_RATE, chunks: chunks.length };
       },
       'code-list': async () => ({ speakers: listVoices().map((x) => `${x.name}: ${x.versions.length}`) }),
       'code-download': async () => {
-        const r = await speak('Selamat pagi.');
+        const r = await speak(TEST_TEXT, opts());
         downloadWav(r.wav, { filename: 'try-download.wav' });
         return { message: 'triggered try-download.wav' };
       },
       'code-load': async () => {
-        const tts = await loadTTS({ voice: 'michael', version: VOICE_VERSIONS.michael[0].id });
-        return { device: tts.device, model: VOICE_VERSIONS.michael[0].id };
+        const tts = await loadTTS(opts());
+        return { device: tts.device, model: resolveModel($('voice').value, { version: $('version').value }) };
       },
       'code-speak': async () => {
-        const r = await speak('Selamat pagi, boleh saya bantu?', { voice: 'nicole', version: 'v0.2 (latest)' });
+        const r = await speak(TEST_TEXT, { ...opts(), effects: currentEffects() });
         playResult(r.audio, r.sampleRate);
         return r;
       },
       'code-stream': async () => {
         const chunks = [];
-        for await (const c of stream('Assalamualaikum, ini ujian.', { voice: 'firdaus' })) chunks.push(c);
+        for await (const c of stream(TEST_TEXT, opts())) chunks.push(c);
         return { chunks: chunks.length, samples: concatFloat32(chunks).length };
       },
-      'code-pcm': async () => speakPCM('Harganya RM12.50 ya.'),
+      'code-pcm': async () => speakPCM(TEST_TEXT, { ...opts(), effects: currentEffects() }),
       'code-wav': async () => {
         const audio = new Float32Array(24000);
         for (let i = 0; i < audio.length; i++) audio[i] = Math.sin(i / 12) * 0.3;
@@ -710,12 +723,12 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         return { text, phonemes: g2p.phonemize(text) };
       },
       'code-class': async () => {
-        const tts = await Kucing.load({ model: 'Suarify/kucing-tts-elena-0.1' });
-        return { samples: (await tts.speak('Selamat malam.')).audio.length };
+        const tts = await loadTTS(opts());
+        return { samples: (await tts.speak('Selamat malam.')).audio.length, device: tts.device };
       },
       'code-node': async () => ({ message: 'Node-only snippet. Run: node sample/node-server-testing/server.mjs' }),
       'code-fx': async () => {
-        const r = await speak('Selamat malam, ini ujian efek.', { voice: 'nicole', effects: currentEffects() });
+        const r = await speak(TEST_TEXT, { ...opts(), effects: currentEffects() });
         playResult(r.audio, r.sampleRate, 'fxPreview');
         return r;
       },
@@ -726,7 +739,10 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         const label = btn.textContent;
         btn.disabled = true;
         btn.textContent = 'Running…';
-        try { log(`[Try it: ${id}]\n${describe(await runners[id]())}`); }
+        try {
+          if (MODEL_RUNNERS.has(id) && !modelReady) await performLoad();
+          log(`[Try it: ${id}]\n${describe(await runners[id]())}`);
+        }
         catch (e) { log(`[Try it: ${id}] ERROR: ${e.message}`); console.error(e); }
         finally { btn.disabled = false; btn.textContent = label; }
       });
