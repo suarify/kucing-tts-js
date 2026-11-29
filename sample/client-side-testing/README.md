@@ -4,7 +4,7 @@ A zero-build browser page that imports the package source directly and checks th
 
 ## UI flow
 
-1. **Try It** is open by default with a visible **Load model** button. **Available voices & versions** is collapsed. Changing speaker/version reloads automatically.
+1. **Try It** is open by default and the selected model loads automatically on page open (no click needed). The status row shows a friendly name like **Elena · v0.1 (Elena)**, never the raw repo id. **Available voices & versions** is collapsed. Changing speaker/version reloads automatically.
 2. Pick Elena, Omar, Gary, Eda or the **Seri** expression model. Expression styles appear in the dropdown and are passed as `style` to the engine.
 3. Use **Generate audio**: stream is on by default; uncheck for buffered `speak()`. Audio autoplays with a waveform, duration and download button.
 4. **Effects** uses the same knobs/presets as the Hugging Face Space. **Sample code** shows copyable, tryable snippets that follow your settings.
