@@ -82,6 +82,14 @@ Expression voices accept `style` tags such as `sedih`, `gembira`, `marah`, `taku
 
 Common options: `voice`, `version`, `model`, `speed`, `style`, `effects`, `device`, `dtype`, `progressCallback`.
 
+## Testing samples
+
+- [`sample/client-side-testing`](sample/client-side-testing) — zero-build browser demo with all voices, expression styles, effects and code snippets.
+- [`sample/external-consumer-test`](sample/external-consumer-test) — standalone frontend that installs `@suarify/kucing-tts` from npm and runs every feature.
+- [`sample/external-server-test`](sample/external-server-test) — standalone Node server that installs the package from npm; `node validate.mjs` prints raw JSON and frequency checks.
+
+Live demo: [https://suarify.github.io/kucing-tts-js/](https://suarify.github.io/kucing-tts-js/) (from the `gh-pages` branch). The canonical browser demo is the [Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web).
+
 ## Server-side ONNX
 
 Node inference uses the native `onnxruntime-node` binding (Node 20+). Call `checkOnnxRuntime()` at startup. Browsers use WASM/WebGPU and need no native runtime.
