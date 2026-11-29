@@ -623,8 +623,9 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         $('loadOverlay').hidden = true;
         $('inlineLoad').textContent = 'Model ready';
         $('inlineLoad').disabled = true;
-        $('loadStatus').textContent = model;
-        log(`Model ready: ${model}`);
+        const label = `${VOICES[$('voice').value].name} · ${$('version').selectedOptions[0].textContent}`;
+        $('loadStatus').textContent = label;
+        log(`Model ready: ${label}`);
       } catch (e) {
         overlayLog(`ERROR: ${e.message}`);
         $('overlayLoad').disabled = false;
@@ -855,6 +856,9 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         } catch { btn.textContent = 'Select manually'; }
       });
     });
+
+    // Load the selected voice automatically on page open.
+    performLoad();
   </script>
 </body>
 </html>
