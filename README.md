@@ -3,38 +3,29 @@
 [![npm version](https://img.shields.io/npm/v/@suarify/kucing-tts)](https://www.npmjs.com/package/@suarify/kucing-tts)
 [![license](https://img.shields.io/npm/l/@suarify/kucing-tts)](LICENSE)
 
-**Kucing TTS** — lightweight Malay text-to-speech voices for **browsers and Node.js**.
+**Kucing TTS** — lightweight Malay text-to-speech for **browsers and Node.js**. One small ONNX file per voice, no API key, no server round-trip.
 
-- Four compact voices: **Elena**, **Omar**, **Gary**, **Eda**, plus **Seri** — an expression model with emotion styles.
-- ~8 MB ONNX models via [transformers.js](https://github.com/huggingface/transformers.js): WebGPU in browsers, CPU in Node, no API key.
-- Malay normalization + G2P bundled; no extra lexicon files to serve.
-- `Float32Array` PCM, 24 kHz WAV, streaming, effects presets and the HF Space's effect chain.
+![Kucing TTS browser demo](https://raw.githubusercontent.com/suarify/kucing-tts-js/main/docs/screenshot.jpg)
 
-Original demo: [Kucing TTS Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web) · [Space files](https://huggingface.co/spaces/Suarify/kucing-tts-web/tree/main)
+Live demo: [https://suarify.github.io/kucing-tts-js/](https://suarify.github.io/kucing-tts-js/) · Original [Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web) · [Space files](https://huggingface.co/spaces/Suarify/kucing-tts-web/tree/main)
 
-## Install
+## Easy start
 
 ```bash
 npm i @suarify/kucing-tts
 ```
-
-Node 20+ for server-side use.
-
-## Quick start
 
 ```js
 import { speak } from '@suarify/kucing-tts';
 
 const { wav, sampleRate } = await speak(
   'Assalamualaikum, selamat pagi! Boleh saya bantu encik?',
-  { voice: 'elena', speed: 1 }
+  { voice: 'elena' } // elena | omar | gary | eda | gita | danial | arif | seri
 );
 
 // Browser:
 new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();
-
-// Node:
-// writeFileSync('out.wav', Buffer.from(wav));
+// Node: writeFileSync('out.wav', Buffer.from(wav));
 ```
 
 ### Streaming
@@ -49,27 +40,36 @@ for await (const pcm of stream('Selamat pagi, boleh saya bantu?', { voice: 'omar
 const wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);
 ```
 
-### Expression styles (Seri model)
+### Expression voices
+
+Expression is a voice variant, e.g. `elena_expression`, `omar_expression`, … `seri_expression`. Pick it directly, or pass a `model` id from `listVoices()`:
 
 ```js
-import { speak, EXP_STYLES } from '@suarify/kucing-tts';
-
-const { wav } = await speak('Selamat malam, ini ujian.', {
-  voice: 'seri',
-  style: 'gembira',   // sedih | gembira | marah | takut | terkejut | tenang | ...
-});
-// The expression model adds f0_scale and energy inputs from EXP_STYLES.
+const { wav } = await speak('Selamat malam.', { voice: 'seri_expression' });
+// Optional style tag: { voice: 'seri_expression', style: 'gembira' }
 ```
+
+## Use cases
+
+- **Web frontends** — in-browser Malay speech with WebGPU (WASM fallback), nothing typed leaves the device.
+- **Node services** — generate WAV server-side for IVR, call-centre prompts, kiosks and notifications.
+- **Edge devices** — 8 MB models run on one CPU thread, no GPU and no per-request cost.
+- **Expression** — emotion/style tags for more natural conversational voices.
+- **Offline / on-premise** — one ONNX file per voice, cached locally.
+
+## Why this package
+
+- 16 voices and expression variants behind one small API.
+- Malay normalization + G2P are bundled; no extra lexicon files to serve.
+- Outputs `Float32Array` PCM, ready WAV, streaming and the same effect chain/presets as the HF Space.
+- Uses the Space's WebGPU-safe **0.2** ONNX exports (no float64 ops, clamped int64 slice bounds), so it runs in browsers including GitHub Pages.
+- `checkOnnxRuntime()` / `runtimeInfo()` give a clear preflight on servers.
 
 ## Voices
 
-Uses the Space's WebGPU-safe **0.2** ONNX exports (no float64 ops, clamped int64 slice bounds), so it runs in browsers including GitHub Pages.
+Standard voices: `Suarify/kucing-tts-<name>-0.2`; expression voices: `Suarify/kucing-tts-<name>-expression-0.2`. `listVoices()` and `listVersions()` return the full catalogue with labels, cards and model ids.
 
-16 voices from the Space: `elena` (default), `omar`, `gary`, `eda`, `gita`, `danial`, `arif`, `seri`, plus an `_expression` variant of each (`elena_expression`, `omar_expression`, …, `seri_expression`).
-
-Standard voices are named `Suarify/kucing-tts-<name>-0.2` (WebGPU-safe export); expression voices are `Suarify/kucing-tts-<name>-expression-0.2`. `listVoices()` and `listVersions()` return the full catalogue with labels, cards and model ids for building selectors.
-
-Expression voices accept `style` tags such as `sedih`, `gembira`, `marah`, `takut`, `terkejut`, `tenang`, `keliru`, `kecewa`, `penat`, plus events in `EXP_EVENTS` (`ketawa`, `hela`, `nangis`, `tercungap`).
+Expression styles include `sedih`, `gembira`, `marah`, `takut`, `terkejut`, `tenang`, `keliru`, `kecewa`, `penat`; events in `EXP_EVENTS` include `ketawa`, `hela`, `nangis`, `tercungap`.
 
 ## API
 
@@ -80,22 +80,24 @@ Expression voices accept `style` tags such as `sedih`, `gembira`, `marah`, `taku
 - `normalize()`, `createG2P()`, `G2P`, `chunk()`
 - `listVoices()`, `listVersions()`, `resolveModel()`
 - `EXP_REPO`, `EXP_STYLES`, `EXP_EVENTS`
-- `runtimeInfo()`, `checkOnnxRuntime()` — server-side native ONNX preflight
+- `runtimeInfo()`, `checkOnnxRuntime()`
 
-Common options: `voice`, `version`, `model`, `speed`, `style`, `effects`, `device`, `dtype`, `progressCallback`.
+Common options: `voice`, `model`, `version`, `speed`, `style`, `effects`, `device`, `dtype`, `progressCallback`.
 
 ## Testing samples
 
-- [`sample/client-side-testing`](sample/client-side-testing) — zero-build browser demo with all voices, expression styles, effects and code snippets.
-- [`sample/external-consumer-test`](sample/external-consumer-test) — standalone frontend that installs `@suarify/kucing-tts` from npm and runs every feature.
-- [`sample/external-server-test`](sample/external-server-test) — standalone Node server that installs the package from npm; `node validate.mjs` prints raw JSON and frequency checks.
-
-Live demo: [https://suarify.github.io/kucing-tts-js/](https://suarify.github.io/kucing-tts-js/) (from the `gh-pages` branch). The canonical browser demo is the [Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web).
+- [`sample/client-side-testing`](sample/client-side-testing) — zero-build browser demo with all voices, expression variants, effects and code snippets.
+- [`sample/external-consumer-test`](sample/external-consumer-test) — standalone frontend installing `@suarify/kucing-tts` from npm.
+- [`sample/external-server-test`](sample/external-server-test) — standalone Node server installing the package from npm; `node validate.mjs` prints raw JSON and frequency checks.
 
 ## Server-side ONNX
 
 Node inference uses the native `onnxruntime-node` binding (Node 20+). Call `checkOnnxRuntime()` at startup. Browsers use WASM/WebGPU and need no native runtime.
 
-Earlier `0.1` exports could fail in browsers with a `Mul` kernel error; the `0.2` exports used here are WebGPU-safe and fixed that.
+## Motivation & inspiration
+
+I could not find a lightweight **Malay / Bahasa Melayu Kitten-style TTS** that was small enough — under 10 MB, easy to use from JavaScript, and able to run on a plain CPU without a GPU or paid API. Kucing TTS fills that gap: compact Suarify voices (3.65M parameters, ~8 MB ONNX) that work in a browser tab or on one CPU thread.
+
+Technically, only reference audio synthesized from Kitten TTS 2's Apache-2.0 pico-en Eleanor voice vector was used; no Kitten weights, code or voice vectors are redistributed. Kucing TTS is an independent Suarify model and is not affiliated with or endorsed by the Kitten TTS authors.
 
 Built by [Suarify](https://suarify.my). Models are Apache-2.0; see [`NOTICE`](NOTICE) for credits.
