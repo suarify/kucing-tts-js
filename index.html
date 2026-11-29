@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <style>
     :root, :root[data-theme="light"] {
@@ -106,7 +106,47 @@
     .overlay-card h2 { font-size:1rem; margin:4px 0; }
     .overlay-card p { color:var(--muted); font-size:.8rem; margin:4px 0 10px; }
     .overlay-card pre { text-align:left; max-height:74px; overflow:auto; font-size:.68rem; margin-top:10px; }
-    @media (max-width:700px) { .row { grid-template-columns:1fr; } }
+    /* --- styling inspired by the Kucing TTS Hugging Face Space --- */
+    @font-face { font-family:'Kemplu'; src:url('./Kemplu-W11G.otf') format('opentype'); font-display:swap; }
+    :root {
+      --navy:#123f4d; --navy2:#1c6b70; --teal:#2b9b95; --teal-d:#16756f;
+      --tint:#e7f7f5; --line:#d7ecea; --ink:#173b45; --muted:#6b8b91;
+      --bg:#ffffff; --card:#ffffff; --accent:#2b9b95; --accent-soft:#e7f7f5;
+      font-family:'Nunito',system-ui,sans-serif;
+    }
+    body { background:#ffffff url('./brush.svg') no-repeat fixed center top; background-size:cover; font:16px/1.55 'Nunito',system-ui,sans-serif; }
+    .wrap { max-width:892px; }
+    .hero { padding-top:26px; }
+    .hero img.brand-cat { width:150px; height:150px; border:0; box-shadow:none; background:transparent; padding:0; border-radius:0; object-fit:contain; }
+    h1 { font:600 clamp(24px,4.4vw,34px)/1.05 'Kemplu','Nunito',sans-serif; color:var(--navy); }
+    .eyebrow { font:600 13px 'Kemplu','Nunito',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-d); }
+    .sub { color:#4d6b73; font-size:13px; }
+    .card, details.card { border:1px solid var(--line); border-radius:22px; padding:18px; box-shadow:0 10px 30px rgba(28,107,112,.08); }
+    .card h2, details.card > summary { font:600 16px 'Kemplu','Nunito',sans-serif; color:var(--navy); }
+    details.card > summary::before { content:'+'; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--tint); color:var(--teal-d); font-weight:800; }
+    details.card[open] > summary::before { content:'−'; }
+    details.card > summary::after { display:none; }
+    textarea { border:2px solid var(--line); border-radius:12px; font-size:19px; min-height:122px; background:#fff; }
+    textarea:focus { border-color:var(--teal); outline:none; }
+    select { border:2px solid var(--line); border-radius:10px; background:#fff; font-size:14px; }
+    button.primary, button.primary:disabled { background:var(--teal); color:#fff; border:0; border-radius:12px; padding:12px 26px; font:600 16px 'Kemplu','Nunito',sans-serif; box-shadow:0 4px 14px rgba(31,154,154,.35); }
+    button.primary:hover:not(:disabled) { background:var(--teal-d); }
+    button:not(.primary) { border:2px solid var(--line); border-radius:10px; color:var(--navy); font:600 14px 'Nunito',sans-serif; }
+    button:not(.primary):hover { border-color:var(--teal); }
+    .chip { background:#eaf7f5; border:1px solid #cfeae6; color:var(--teal-d); border-radius:99px; padding:2px 9px; }
+    .tag { background:var(--tint); color:var(--teal-d); border-radius:99px; }
+    .voice-table td { border-top:1px solid var(--line); }
+    .fx-grid fieldset { border:1px solid #cfeae6; border-radius:14px; background:#eaf7f5; }
+    .fx-grid legend { font:700 12px 'Nunito',sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--teal-d); }
+    #wave { border:1px solid var(--line); border-radius:12px; background:var(--bg); height:92px; }
+    pre { border-radius:14px; background:#10232f; }
+    .theme-toggle { border-radius:99px; background:#eaf7f5; border:1px solid #cfeae6; color:var(--teal-d); font:600 13px 'Kemplu','Nunito',sans-serif; }
+    .reflinks { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .reflinks a { display:inline-block; background:var(--teal); color:#fff; text-decoration:none; font:600 14px 'Kemplu','Nunito',sans-serif; padding:9px 16px; border-radius:12px; }
+    .reflinks a.alt { background:#eaf7f5; color:var(--teal-d); border:1px solid #cfeae6; }
+    footer { background:linear-gradient(180deg,var(--tint),transparent); border-radius:0 0 16px 16px; padding:22px 16px 40px; margin-top:20px; text-align:center; color:var(--muted); font-size:13px; }
+    footer a { color:var(--teal-d); }
+    @media (max-width:700px) { .row { grid-template-columns:1fr; } .hero img.brand-cat { width:100px; height:100px; } }
   </style>
 
   <script type="importmap">
@@ -118,7 +158,7 @@
 
   <div class="wrap">
     <header class="hero">
-      <img src="./animated-cat.gif" alt="Animated Kucing cat" />
+      <img class="brand-cat" src="./animated-cat.gif" alt="Animated Kucing cat" />
       <div>
         <p class="eyebrow">@suarify/kucing-tts</p>
         <h1>Kucing TTS browser test</h1>
@@ -138,7 +178,7 @@
       <div class="quickstart">
         <pre><code id="quickCode">import { speak } from '@suarify/kucing-tts';
 
-const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'yati' });
+const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'elena' });
 new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</code></pre>
         <button id="copyQuick">Copy</button>
       </div>
@@ -198,7 +238,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         <button id="generate" class="primary" disabled>Generate audio</button>
       </div>
 
-      <p id="pagesNote" class="note" hidden>Static-host mode: the ONNX model cannot run here. Use the working embedded Hugging Face Space below. The code samples still work for reference.</p>
+      <p id="pagesNote" class="note" hidden>Static-host mode: the ONNX model cannot run here. Open the original Hugging Face Space below for live audio. The code samples still work for reference.</p>
 
       <div id="audioOut" class="audio-out" hidden>
         <canvas id="wave" width="800" height="74"></canvas>
@@ -209,9 +249,9 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         <audio id="player" controls></audio>
       </div>
 
-      <div id="spaceEmbed" class="space-embed" hidden>
-        <h3>Working demo — Hugging Face Space</h3>
-        <iframe src="https://suarify-kucing-tts-web.static.hf.space/" title="Kucing TTS Space" loading="eager"></iframe>
+      <div class="reflinks">
+        <a href="https://huggingface.co/spaces/Suarify/kucing-tts-web" target="_blank" rel="noopener">Open HF Kucing Space ↗</a>
+        <a class="alt" href="https://github.com/suarify/kecil-tts-js" target="_blank" rel="noopener">Kecil TTS GitHub ↗</a>
       </div>
 
       <h3 style="margin-top:18px">Log</h3>
@@ -246,7 +286,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
           <pre><code id="code-basic">import { stream, concatFloat32, encodeWav, SAMPLE_RATE } from '@suarify/kucing-tts';
 
 const chunks = [];
-for await (const pcm of stream('Selamat pagi, boleh saya bantu?', { voice: 'yati' })) {
+for await (const pcm of stream('Selamat pagi, boleh saya bantu?', { voice: 'elena' })) {
   chunks.push(pcm);
 }
 const audio = concatFloat32(chunks);
@@ -348,7 +388,7 @@ const { audio, sampleRate } = await tts.speak('Selamat malam.');</code></pre>
           <pre><code id="code-node">import { speak } from '@suarify/kucing-tts';
 import { writeFileSync } from 'node:fs';
 
-const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'yati' });
+const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'elena' });
 writeFileSync('out.wav', Buffer.from(wav));</code></pre>
         </div>
 
@@ -358,7 +398,7 @@ writeFileSync('out.wav', Buffer.from(wav));</code></pre>
           <pre><code id="code-fx">import { speak, applyEffects } from '@suarify/kucing-tts';
 
 const { audio, sampleRate } = await speak('Selamat malam.', {
-  voice: 'yati', effects: { preset: 'Warm + presence' },
+  voice: 'elena', effects: { preset: 'Warm + presence' },
 });
 const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + presence' } });</code></pre>
           <audio id="fxPreview" class="fx-preview" controls></audio>
@@ -367,6 +407,12 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
       </div>
     </details>
   </div>
+
+  <footer>
+    Styled after the <a href="https://huggingface.co/spaces/Suarify/kucing-tts-web" target="_blank" rel="noopener">Kucing TTS HF Space</a> ·
+    companion library: <a href="https://github.com/suarify/kecil-tts-js" target="_blank" rel="noopener">@suarify/kecil-tts on GitHub</a> ·
+    package: <a href="https://www.npmjs.com/package/@suarify/kucing-tts" target="_blank" rel="noopener">@suarify/kucing-tts</a>
+  </footer>
 
   <script type="module">
     import {
@@ -398,10 +444,9 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     if (IS_PAGES) {
       $('tryDetails').open = true;
       $('loadOverlay').hidden = true;
-      $('spaceEmbed').hidden = false;
       $('pagesNote').hidden = false;
       for (const id of ['text', 'voice', 'version', 'speed', 'style', 'generate']) $(id).disabled = true;
-      log('Static-host mode — using the embedded Hugging Face Space below.');
+      log('Static-host mode - open the HF Kucing Space link below for live audio.');
     }
 
     // Always start in light mode; the toggle only changes the current session.
@@ -564,7 +609,6 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       loadingModel = true;
       $('loadOverlay').hidden = !$('tryDetails').open;
       $('hfFallback').hidden = true;
-      $('spaceEmbed').hidden = true;
       $('overlayLoad').disabled = true;
       $('overlayLoad').textContent = 'Loading…';
       const model = resolveModel($('voice').value, { version: $('version').value });
@@ -592,7 +636,6 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         $('overlayLoad').disabled = false;
         $('overlayLoad').textContent = 'Try loading again';
         $('hfFallback').hidden = false;
-        $('spaceEmbed').hidden = false;
       } finally {
         loadingModel = false;
       }
@@ -614,7 +657,6 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
     $('tryDetails').addEventListener('toggle', () => {
       if (IS_PAGES) {
         $('loadOverlay').hidden = true;
-        $('spaceEmbed').hidden = false;
         $('pagesNote').hidden = false;
         return;
       }
@@ -623,7 +665,6 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
     });
     $('overlayLoad').addEventListener('click', () => {
       if (IS_PAGES) {
-        $('spaceEmbed').hidden = false;
         $('pagesNote').hidden = false;
         return;
       }
@@ -768,9 +809,8 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         btn.textContent = 'Running…';
         try {
           if (IS_PAGES && MODEL_RUNNERS.has(id)) {
-            $('spaceEmbed').hidden = false;
             $('pagesNote').hidden = false;
-            log(`[Try it: ${id}] Use the embedded Hugging Face Space below for live audio.`);
+            log(`[Try it: ${id}] Open the HF Kucing Space link below for live audio.`);
             return;
           }
           if (MODEL_RUNNERS.has(id) && !modelReady) await performLoad();
