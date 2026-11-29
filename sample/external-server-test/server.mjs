@@ -17,8 +17,11 @@ import {
   speak,
   stream,
   speakPCM,
+  Kucing,
   KecilTTS,
-  Suaradee,
+  EXP_REPO,
+  EXP_STYLES,
+  EXP_EVENTS,
   normalize,
   createG2P,
   G2P,
@@ -75,7 +78,7 @@ async function runAll() {
   const results = [];
   results.push(await check('DEFAULT_VOICE / DEFAULT_MODEL', () => `${DEFAULT_VOICE}, ${DEFAULT_MODEL}`));
   results.push(await check('VOICES / VOICE_VERSIONS', () => `${Object.keys(VOICES).length} speakers, ${Object.values(VOICE_VERSIONS).reduce((n, v) => n + v.length, 0)} versions`));
-  results.push(await check('listVoices / listVersions', () => `${listVoices().length} speakers, ${listVersions('elena').length} Yati versions`));
+  results.push(await check('listVoices / listVersions', () => `${listVoices().length} speakers, ${listVersions('elena').length} Elena versions`));
   results.push(await check('resolveModel', () => resolveModel('elena', { version: 'v0.1 (Elena)' })));
   results.push(await check('normalize / createG2P / G2P / chunk', () => {
     const text = normalize('Harga RM12.50, 3 hari lepas.');
@@ -89,6 +92,7 @@ async function runAll() {
     return `${a.length} samples → ${encodeWav(a, SAMPLE_RATE).byteLength} WAV bytes`;
   }));
   results.push(await check('listFxParameters / listFxPresets / FX_DEFAULTS', () => `${listFxParameters().length} groups, ${Object.keys(listFxPresets()).length} presets, ${Object.keys(FX_DEFAULTS).length} knobs`));
+  results.push(await check('EXP_STYLES / EXP_EVENTS', () => `${Object.keys(EXP_STYLES).length} styles, ${EXP_EVENTS.length} events, repo ${EXP_REPO}`));
   results.push(await check('applyEffects', () => stats(applyEffects(syntheticAudio(), { effects: 'Warm + presence' })).rms.toFixed(4)));
   results.push(await check('downloadWav guard (Node)', () => {
     try { downloadWav(new ArrayBuffer(8)); return 'unexpectedly succeeded'; }
@@ -101,9 +105,9 @@ async function runAll() {
     return results;
   }
   results.push(await check('loadTTS', async () => (await loadTTS({ voice: 'elena' })).device));
-  results.push(await check('KecilTTS / Suaradee alias', async () => {
-    if (Suaradee !== KecilTTS) throw new Error('alias mismatch');
-    const tts = await KecilTTS.load({ model: DEFAULT_MODEL });
+  results.push(await check('Kucing / KecilTTS alias', async () => {
+    if (KecilTTS !== Kucing) throw new Error('alias mismatch');
+    const tts = await Kucing.load({ model: DEFAULT_MODEL });
     return stats((await tts.speak('Selamat malam.')).audio).samples;
   }));
   results.push(await check('speak', async () => stats((await speak('Selamat pagi.', { voice: 'elena' })).audio).samples));

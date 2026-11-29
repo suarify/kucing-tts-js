@@ -57,8 +57,8 @@ document.getElementById('app').innerHTML = `
       <p class="note">From <code>listVoices()</code>. There are <b id="voiceCount"></b> speakers.</p>
       <div id="catalogue"></div>
       <div class="actions">
-        <button id="btnVersions">listVersions('yati')</button>
-        <button id="btnResolve">resolveModel('michael', 'v0.3.1')</button>
+        <button id="btnVersions">listVersions('elena')</button>
+        <button id="btnResolve">resolveModel('elena', 'v0.1')</button>
       </div>
     </section>
 
@@ -239,10 +239,10 @@ const baseOpts = () => ({
 const text = () => $('text').value || 'Selamat pagi.';
 
 $('btnVersions').addEventListener('click', () => {
-  log(`listVersions('yati') → ${JSON.stringify(listVersions('yati'))}`);
+  log(`listVersions('elena') → ${JSON.stringify(listVersions('elena'))}`);
 });
 $('btnResolve').addEventListener('click', () => {
-  log(`resolveModel → ${resolveModel('michael', { version: 'v0.3.1 (latest)' })}`);
+  log(`resolveModel → ${resolveModel('elena', { version: 'v0.1 (Elena)' })}`);
 });
 
 $('btnSpeak').addEventListener('click', async () => {
@@ -290,8 +290,8 @@ async function runAll() {
 
   await check('DEFAULT_VOICE / DEFAULT_MODEL', () => `${DEFAULT_VOICE}, ${DEFAULT_MODEL}`);
   await check('VOICES / VOICE_VERSIONS', () => `${Object.keys(VOICES).length} speakers, ${Object.values(VOICE_VERSIONS).reduce((n, v) => n + v.length, 0)} versions`);
-  await check('listVoices / listVersions', () => `${listVoices().length} speakers, ${listVersions('elena').length} Nicole versions`);
-  await check('resolveModel', () => resolveModel('yati', { version: 'v0.4.1' }));
+  await check('listVoices / listVersions', () => `${listVoices().length} speakers, ${listVersions('elena').length} Elena versions`);
+  await check('resolveModel', () => resolveModel('elena', { version: 'v0.1 (Elena)' }));
   await check('normalize / createG2P / chunk', () => {
     const t = normalize('Harga RM12.50');
     const g = createG2P();

@@ -94,4 +94,6 @@ Live demo: [https://suarify.github.io/kucing-tts-js/](https://suarify.github.io/
 
 Node inference uses the native `onnxruntime-node` binding (Node 20+). Call `checkOnnxRuntime()` at startup. Browsers use WASM/WebGPU and need no native runtime.
 
+If a local/static-hosted browser demo fails with a `Mul` kernel error under transformers.js WASM/WebGPU, use the canonical [Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web), which hosts the same models in the supported runtime environment. Non-inference APIs (catalogue, G2P, WAV/effects, runtime checks) work everywhere.
+
 Built by [Suarify](https://suarify.my). Models are Apache-2.0; see [`NOTICE`](NOTICE) for credits.
