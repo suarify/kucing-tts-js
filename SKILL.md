@@ -1,13 +1,13 @@
-# SKILL: Kucing TTS
+# SKILL: @suarify/kucing-tts
 
-Use this skill when a user wants Malay (Bahasa Melayu) text-to-speech in a browser or Node.js using the `@suarify/kucing-tts` npm package.
+Use this skill when a user wants **Malay (Bahasa Melayu) text-to-speech** in a browser, Node.js service, kiosk or edge device using Suarify's Kucing TTS package.
 
 ## What it is
 
-- Lightweight Malay TTS from Suarify. Each voice is a single ~8 MB ONNX file (3.65M parameters).
-- Runs locally with WebGPU/WASM in browsers, or CPU in Node.js 20+. No API key, no server round-trip.
-- 16 voices: `elena`, `omar`, `gary`, `eda`, `gita`, `danial`, `arif`, `seri`, plus `_expression` variants.
-- Demo: https://suarify.github.io/kucing-tts-js/ · HF Space: https://huggingface.co/spaces/Suarify/kucing-tts-web
+- Compact Malay TTS: each voice is one ~8 MB ONNX file (3.65M parameters, int8 weights, WebGPU-safe `0.2` export).
+- Runs locally with WebGPU/WASM in browsers, or on one CPU thread in Node.js 20+. No API key, no account, no per-request cost, nothing typed leaves the device.
+- 16 voices: 8 standard + 8 expression variants.
+- Demo: https://suarify.github.io/kucing-tts-js/ · HF Space: https://huggingface.co/spaces/Suarify/kucing-tts-web · npm: https://www.npmjs.com/package/@suarify/kucing-tts
 
 ## Install
 
@@ -15,7 +15,7 @@ Use this skill when a user wants Malay (Bahasa Melayu) text-to-speech in a brows
 npm i @suarify/kucing-tts
 ```
 
-## Quick start
+## Easy start
 
 ```js
 import { speak } from '@suarify/kucing-tts';
@@ -28,53 +28,175 @@ const { audio, sampleRate, wav } = await speak(
 // Node: writeFileSync('out.wav', Buffer.from(wav))
 ```
 
+## Use cases → voice / settings
+
+| Use case | Recommended voice | Settings / tags | Notes |
+| --- | --- | --- | --- |
+| Call centre / IVR prompts | `elena` (default, female) or `omar` (male) | `speed: 0.95`, effects `Warm + presence` | Clear, calm, professional. |
+| Conversational agent / chatbot | `gary` (androgynous) or `eda` (soft female) | `speed: 1`, effects `Haas double` | Natural back-and-forth feel. |
+| Emotional / expressive agent | `seri_expression`, `elena_expression`, etc. | Tags `[marah]`, `[gembira]`, `[sedih]` | See expression section. |
+| Audiobook / narration | `gita` or `eda` | `speed: 0.9`, effects `Small room` | Slower, warmer, light reverb. |
+| Malaysia Chinese / mixed-name text | `danial` or `arif` | `speed: 0.95` | Natural male-range F0. |
+| Kiosk / Raspberry Pi / offline | any standard voice | `device: 'wasm'`, no effects | One CPU thread, no GPU. |
+| Notifications / alerts | `omar` or `gary` | `speed: 1.1`, effects `Brighter` | Short, intelligible. |
+| Accessibility / slower speech | `eda` or `seri` | `speed: 0.85` | Slower female voices. |
+| Marketing / voiceover | `seri` or `gita_expression` | effects `Chorus thick` + `rvM: 0.2` | Thicker, polished sound. |
+
+## Voice catalogue
+
+Standard model ids: `Suarify/kucing-tts-<key>-0.2`
+Expression model ids: `Suarify/kucing-tts-<key>-expression-0.2`
+
+| Key | Voice | Expression key | Notes |
+| --- | --- | --- | --- |
+| `elena` | Female, calm and clear (default) | `elena_expression` | Safe default for most apps. |
+| `omar` | Male, natural pitch | `omar_expression` | IVR, announcements. |
+| `gary` | Androgynous, light F0 | `gary_expression` | Chatbots, neutral agents. |
+| `eda` | Soft female, warm | `eda_expression` | Narration, accessibility. |
+| `gita` | Soft female, gentle | `gita_expression` | Audiobooks. |
+| `danial` | Male, natural range | `danial_expression` | Long-form narration. |
+| `arif` | Male, F0 scaled down | `arif_expression` | Deeper male tone. |
+| `seri` | Soft female, clear and bright | `seri_expression` | Voiceover, emotional agents. |
+
+Get the full catalogue at runtime:
+
+```js
+import { listVoices, listVersions } from '@suarify/kucing-tts';
+console.log(listVoices());          // names, labels, model ids, cards
+console.log(listVersions('elena')); // versions for one speaker
+```
+
+## Version selection
+
+All current models are `0.2` (WebGPU-safe: no float64 ops, clamped int64 slice bounds). Pick by voice key, or pass a raw model id:
+
+```js
+await speak('Selamat pagi.', { voice: 'elena' });
+await speak('Selamat pagi.', { model: 'Suarify/kucing-tts-elena-0.2' });
+await speak('Selamat pagi.', { voice: 'elena_expression', style: 'tenang' });
+```
+
+## Expression voices and tags
+
+Expression voices understand inline tags. The package parses them, applies the style to the speech segment, and fetches event audio clips from the model repo.
+
+Style tags (from `EXP_STYLES`):
+
+| Tag | Effect | Sample sentence |
+| --- | --- | --- |
+| `[sedih]` | Sad, lower energy | `[sedih] Aduh, sedihnya saya dengar berita tu...` |
+| `[gembira]` | Happy, brighter | `[gembira] Wah, seronoknya! Saya gembira sangat!` |
+| `[marah]` | Angry, higher energy | `[marah] Awak jangan buat macam tu lagi!` |
+| `[takut]` | Fearful | `[takut] Eh, saya takut... lampu tu padam tadi.` |
+| `[terkejut]` | Surprised | `[terkejut] Wah, betul ke? Saya terkejut!` |
+| `[tenang]` | Calm | `[tenang] Ambil masa, semua akan okay.` |
+| `[keliru]` / `[bingung]` | Confused | `[keliru] Eh, saya pun tak faham... apa maksud awak tadi?` |
+| `[kecewa]` | Disappointed | `[kecewa] Saya kecewa sangat dengan hasilnya.` |
+| `[penat]` | Tired | `[penat] Aduh, saya penat... dah lari tadi.` |
+
+Event tags (from `EXP_EVENTS`): `[ketawa]` (laugh), `[hela]` (sigh), `[nangis]` (cry), `[tercungap]` (panting). These insert short recorded clips.
+
+```js
+const { wav } = await speak('[marah] Awak jangan buat macam tu lagi! [hela]', {
+  voice: 'seri_expression',
+  speed: 1,
+});
+```
+
+Styles persist until the next style tag; events do not change the current style.
+
 ## Streaming
 
 ```js
 import { stream, concatFloat32, encodeWav, SAMPLE_RATE } from '@suarify/kucing-tts';
 
 const chunks = [];
-for await (const pcm of stream('Selamat pagi.', { voice: 'omar' })) chunks.push(pcm);
+for await (const pcm of stream('Selamat pagi, boleh saya bantu?', { voice: 'omar' })) {
+  chunks.push(pcm); // play each chunk as it arrives
+}
 const wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);
 ```
 
-## Expression
+Streaming works with expression voices too; tags are parsed before synthesis.
 
-Pick an `_expression` voice (e.g. `seri_expression`). Insert tags into the text:
+## Effects chain
+
+Effects mirror the HF Space. Pass `effects` as a preset name or a parameter object.
+
+Presets: `No effects`, `Warm + presence`, `Brighter`, `Haas double`, `Chorus thick`, `Drag tail`, `Small room`, `Smooth the robot`.
+
+| Group | Key | Range | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| Tone | `bdG` | -9..9 | 0 | Body dB (350 Hz peaking) |
+| Tone | `prG` | -9..9 | 0 | Presence dB (2.8 kHz peaking) |
+| Tone | `aiG` | -9..9 | 0 | Air dB (7 kHz shelf) |
+| Tone | `exM` | 0..1 | 0 | Exciter amount |
+| Second layer | `l2G` | 0..0.8 | 0 | Doubling/chorus level |
+| Second layer | `l2D` | 4..60 ms | 18 | Delay |
+| Second layer | `l2M` | 0..6 ms | 1.5 | Wobble depth |
+| Second layer | `l2R` | 0.1..9 Hz | 0.7 | Wobble rate |
+| Second layer | `l2P` | -1..1 | 0.4 | Pan |
+| Echo tail | `ecM` | 0..0.7 | 0 | Echo mix |
+| Echo tail | `ecT` | 40..500 ms | 120 | Echo time |
+| Echo tail | `ecF` | 0..0.8 | 0.3 | Feedback |
+| Room | `rvM` | 0..0.5 | 0 | Reverb mix |
+| Room | `rvD` | 0.2..2.5 s | 0.6 | Reverb decay |
+| Output | `mG` | -9..6 dB | 0 | Output gain |
+
+Examples:
 
 ```js
-const { wav } = await speak('[marah] Awak jangan buat macam tu lagi!', { voice: 'seri_expression' });
-```
+// Preset
+await speak('Selamat malam.', { voice: 'elena', effects: 'Warm + presence' });
 
-Style tags: `sedih`, `gembira`, `marah`, `takut`, `terkejut`, `tenang`, `keliru`, `bingung`, `kecewa`, `penat`. Event tags: `ketawa`, `hela`, `nangis`, `tercungap` (event audio clips are fetched from the model repo).
-
-## Key API
-
-- `speak(text, opts)`, `stream(text, opts)`, `speakPCM(text, opts)`, `loadTTS(opts)`
-- `encodeWav(audio, sampleRate)`, `concatFloat32(chunks)`, `downloadWav(wav, { filename })`
-- `applyEffects(audio, { effects })`, `listFxParameters()`, `listFxPresets()`
-- `listVoices()`, `listVersions()`, `resolveModel()`
-- `normalize()`, `createG2P()`, `chunk()`
-- `Kucing` / `KecilTTS` lower-level class with `from_pretrained()`
-- `EXP_STYLES`, `EXP_EVENTS`, `runtimeInfo()`, `checkOnnxRuntime()`
-
-Common options: `voice`, `model`, `version`, `speed`, `style`, `effects`, `device`, `dtype`, `progressCallback`.
-
-## Effects
-
-Use the same presets as the HF Space: `Warm + presence`, `Brighter`, `Haas double`, `Chorus thick`, `Drag tail`, `Small room`, `Smooth the robot`.
-
-```js
-const { wav } = await speak('Selamat malam.', {
-  voice: 'elena',
-  effects: { preset: 'Warm + presence', bdG: 4 },
+// Custom knobs
+await speak('Selamat malam.', {
+  voice: 'seri',
+  effects: { preset: 'Small room', prG: 3, aiG: 2, rvM: 0.18, mG: -1 },
 });
+
+// Inspect available knobs/presets
+import { listFxParameters, listFxPresets, applyEffects } from '@suarify/kucing-tts';
+console.log(listFxParameters(), listFxPresets());
+const shaped = applyEffects(audio, { sampleRate, effects: { bdG: 3, ecM: 0.2 } });
 ```
 
-## Guidance
+## Core API
 
-- Prefer `speak()` for short utterances, `stream()` for longer text or low latency.
-- Reuse `loadTTS()` instead of reloading models per request.
-- On servers, call `checkOnnxRuntime()` at startup; browsers need no native runtime.
-- Do not claim affiliation with Kitten TTS; Kucing is an independent Suarify model built from Apache-2.0 voice-reference audio.
-- Built by Suarify: https://suarify.my
+- `speak(text, options)` → `{ audio, sampleRate, wav }`
+- `stream(text, options)` → async iterator of `Float32Array` chunks
+- `speakPCM(text, options)` → collected PCM
+- `loadTTS(options)` → cached model instance
+- `encodeWav(audio, sampleRate)`, `concatFloat32(chunks)`, `downloadWav(wav, { filename })`
+- `applyEffects(audio, { sampleRate, effects })`
+- `normalize(text)`, `createG2P()`, `G2P`, `chunk()`
+- `listVoices()`, `listVersions(voice?)`, `resolveModel(voice, { version, model })`
+- `Kucing` / `KecilTTS` class with `load()`, `from_pretrained()`, `phonemize()`, `pieces()`, `synth()`
+- `EXP_REPO`, `EXP_STYLES`, `EXP_EVENTS`
+- `runtimeInfo()`, `checkOnnxRuntime()`
+
+Common options: `voice`, `model`, `version`, `speed`, `style`, `effects`, `device` (`auto`/`webgpu`/`wasm`/`cpu`), `dtype`, `progressCallback`, `local`, `modelRoot`.
+
+## More examples
+
+```js
+// Reuse a loaded model with progress reporting
+import { loadTTS } from '@suarify/kucing-tts';
+const tts = await loadTTS({ voice: 'elena', progressCallback: (p) => console.log(p.status, p.file) });
+const r = await tts.speak('Selamat pagi.');
+
+// Local / offline model folder
+const offline = await loadTTS({ local: true, modelRoot: './models', model: 'kucing-tts-elena-0.2' });
+
+// Different device
+await speak('Selamat pagi.', { voice: 'omar', device: 'wasm' });
+```
+
+## Server guidance
+
+- Node 20+ required for `onnxruntime-node`. Call `checkOnnxRuntime()` at startup.
+- Browser demos need no native runtime.
+- Cache model instances with `loadTTS()`; models are ~8 MB each.
+- This is synthetic speech — disclose it when used.
+
+Credits: built by Suarify (https://suarify.my). Kucing is independent and not affiliated with Kitten TTS; only Apache-2.0 voice-reference audio was used. See `NOTICE`.
