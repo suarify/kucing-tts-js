@@ -9,7 +9,7 @@ A zero-build browser page that imports the package source directly and checks th
 3. Use **Generate audio**: stream is on by default; uncheck for buffered `speak()`. Audio autoplays with a waveform, duration and download button.
 4. **Effects** uses the same knobs/presets as the Hugging Face Space. **Sample code** shows copyable, tryable snippets that follow your settings.
 
-The header and loader use the **animated cat GIF** built from `C:\workspace\kucing-image\frames`. The page's visual styling (Kemplu/Nunito fonts, navy/teal palette, brush background, rounded cards, summary toggles, stats/waveform) follows the [Kucing TTS Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web). Footer links point to that Space, the companion [Kecil TTS GitHub repo](https://github.com/suarify/kecil-tts-js) and the npm package.
+The header and loader use `cat_animation_alpha.gif` from `C:\workspace\kucing-image`. The page's visual styling (Kemplu/Nunito fonts, navy/teal palette, brush background, rounded cards, summary toggles, stats/waveform) follows the [Kucing TTS Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web). Footer links point to that Space, the companion [Kecil TTS GitHub repo](https://github.com/suarify/kecil-tts-js) and the npm package.
 
 All model-based snippets go through the single central loader instead of loading separately per row. The page uses the Space's WebGPU-safe **0.2** model exports, so it runs in browsers including GitHub Pages. It links to the HF Space for reference but does **not** embed it.
 
