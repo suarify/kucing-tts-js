@@ -121,6 +121,25 @@ Common options include `voice`, `model`, `version`, `speed`, `style`, `effects`,
 
 Node inference uses the native `onnxruntime-node` binding, Node 20+. Call `checkOnnxRuntime()` at startup. Browsers use WASM or WebGPU and need no native runtime.
 
+## Known limitations and measured error rates
+
+Recognition scores use Whisper large-v3 character error rate, shown as median / capped mean. Whisper itself misreads about 9% of characters in the training clips, so 0% is not realistic. Differences under about 1.5 points are noise.
+
+| Model family | Measured CER | Notes |
+| --- | --- | --- |
+| Kucing TTS | 8.43% mean / 4.0% median | 40 held-out Malay sentences. Expression variants have no separate published CER score. |
+
+Caveats users should know:
+
+- Long or rare words, names, acronyms and English loanwords can be mispronounced because the G2P is rule based.
+- There is no published code switch score, so treat mixed Malay and English as higher risk.
+- Audio quality is not studio grade. These are tiny CPU first models, so expect some muffling, reduced prosody and high frequency damp.
+- Expression tags change emotion and events, not clarity.
+- Very long text is chunked, which can change pacing and prosody.
+- Synthetic speech should be disclosed to listeners.
+
+Mitigations: prefer Elena, keep sentences short, spell names the way they should be read, use speed 0.9 to 1.0, apply mild EQ if needed, and use a larger cloud TTS service for studio grade output.
+
 ## Motivation and inspiration
 
 I could not find a lightweight Malay TTS that was small enough, easy to use from JavaScript, and able to run on a plain CPU without a GPU or paid API. Kucing TTS fills that gap with compact Suarify voices that work in a browser tab or on one CPU thread.
