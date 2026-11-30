@@ -3,17 +3,43 @@
 [![npm version](https://img.shields.io/npm/v/@suarify/kucing-tts)](https://www.npmjs.com/package/@suarify/kucing-tts)
 [![license](https://img.shields.io/npm/l/@suarify/kucing-tts)](LICENSE)
 
-**Kucing TTS** — lightweight Malay text-to-speech for **browsers and Node.js**. One small ONNX file per voice, no API key, no server round-trip.
+## Why Kucing TTS
 
-**Live demo:** [suarify.github.io/kucing-tts-js](https://suarify.github.io/kucing-tts-js/) · [Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web)
+**Malay speech that stays on the device.** Kucing TTS is a compact Bahasa Melayu text-to-speech engine for browsers and Node.js. Each voice is a single ONNX file ~8 MB, so a page loads fast, works without an internet connection after the first download, and never sends what a user types to a server. No API key, no account, no per-request cost.
 
-**Language:** Bahasa Melayu / Malay (`ms`) · **Size:** ~8 MB per voice · **Runs on:** CPU, WebGPU/WASM, Node.js 20+
+- **Small and fast** — a ~8 MB voice model loads in a browser tab and starts speaking in well under a second on a normal laptop.
+- **Private by design** — synthesis runs locally with WebGPU or WASM; typed text and audio do not leave the device.
+- **No GPU needed** — one CPU thread is enough, so it works on kiosks, Raspberry Pi, mini PCs and older laptops.
+- **Malay, properly localized** — Bahasa Melayu normalization and G2P are built in, including everyday Malaysian English words and local pronunciation.
+- **Where it fits** — IVR and call-centre prompts, voice bots, kiosks and vending machines, offline Android/iOS helpers, accessible reading for websites, e-learning, and Node.js services that need speech without a cloud dependency.
+- **Voices** — 16 voices: Elena, Omar, Gary, Eda, Gita, Arif, Seri and Danial, plus expression variants.
+- **Expression voices** — [sedih], [gembira], [ketawa] and more, on their own voice models.
 
-![Kucing TTS browser demo](https://raw.githubusercontent.com/suarify/kucing-tts-js/main/docs/screenshot.jpg)
+## Try it
 
-Original Space files: [Hugging Face Space tree](https://huggingface.co/spaces/Suarify/kucing-tts-web/tree/main)
+[![Kucing TTS live demo](https://raw.githubusercontent.com/suarify/kucing-tts-js/main/docs/screenshot.jpg)](https://suarify.github.io/kucing-tts-js/)
 
-## Easy start
+Open the [live demo](https://suarify.github.io/kucing-tts-js/) or the [Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web) to type Malay text and listen in the browser.
+
+## Get started
+
+```bash
+npm i @suarify/kucing-tts
+```
+
+```js
+import { speak } from '@suarify/kucing-tts';
+
+const { wav, sampleRate } = await speak(
+  'Selamat pagi, boleh saya bantu encik hari ini?',
+  { voice: 'elena' }
+);
+
+// Browser: play it immediately
+new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();
+// Node.js: import { writeFileSync } from 'node:fs';
+//          writeFileSync('out.wav', Buffer.from(wav));
+```
 
 ```bash
 npm i @suarify/kucing-tts
