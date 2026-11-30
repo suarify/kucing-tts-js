@@ -58,6 +58,7 @@
     .source-links a:hover { background:var(--tint); border-color:var(--teal); }
     .source-links a::after { content:attr(title); position:absolute; top:40px; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--navy); color:#fff; font-size:.7rem; border-radius:6px; padding:4px 8px; opacity:0; pointer-events:none; transition:opacity .15s; }
     .source-links a:hover::after { opacity:1; }
+    .skill-btn { margin-left:6px; padding:6px 12px; font-size:.75rem; border-radius:99px; border:1px solid var(--line); background:var(--bg); color:var(--teal-d); cursor:pointer; }
     #logDetails { border:0; box-shadow:none; margin:12px 0 0; background:transparent; }
     #logDetails > summary { padding:8px 0; font-size:.9rem; }
     .quickstart { margin-top:12px; position:relative; }
@@ -252,6 +253,7 @@
           <a href="https://huggingface.co/spaces/Suarify/kucing-tts-web" target="_blank" rel="noopener" title="Hugging Face Space" aria-label="Hugging Face Space">
             <img src="./icons/huggingface.svg" alt="Hugging Face" />
           </a>
+          <button id="copySkill" class="skill-btn" title="Copy SKILL.md for AI agents">Copy SKILL.md</button>
         </div>
         <div class="install">
           <code id="installCmd" title="Click to copy">npm i @suarify/kucing-tts</code>
@@ -1097,6 +1099,14 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         $('copyLive').textContent = 'Copied';
         setTimeout(() => { $('copyLive').textContent = tr('copy'); }, 1200);
       } catch { $('copyLive').textContent = 'Select manually'; }
+    });
+    $('copySkill').addEventListener('click', async () => {
+      try {
+        const text = await (await fetch('./SKILL.md')).text();
+        await navigator.clipboard.writeText(text);
+        $('copySkill').textContent = 'Copied SKILL.md';
+      } catch { $('copySkill').textContent = 'Could not copy'; }
+      setTimeout(() => { $('copySkill').textContent = 'Copy SKILL.md'; }, 1600);
     });
 
     // Load the selected voice automatically on page open.
