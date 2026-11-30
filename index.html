@@ -1,9 +1,27 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="ms" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>@suarify/kucing-tts — client-side test</title>
+  <title>Kucing TTS — Malay text-to-speech in your browser | Suarify</title>
+  <meta name="description" content="Kucing TTS — lightweight Malay (Bahasa Melayu) text-to-speech, 8 MB ONNX voices, runs in your browser with WebGPU or on one CPU thread. No API key, no server." />
+  <meta name="keywords" content="kucing tts, malay tts, bahasa melayu text to speech, suarify, kitten tts malay, onnx tts, browser tts, webgpu, malaysian voice" />
+  <meta name="author" content="Suarify" />
+  <meta name="theme-color" content="#123f4d" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://suarify.github.io/kucing-tts-js/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kucing TTS by Suarify" />
+  <meta property="og:title" content="Kucing TTS — lightweight Malay text-to-speech" />
+  <meta property="og:description" content="Compact Malay voices in your browser. No GPU, no API key, nothing leaves your device." />
+  <meta property="og:url" content="https://suarify.github.io/kucing-tts-js/" />
+  <meta property="og:image" content="https://suarify.github.io/kucing-tts-js/favicon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kucing TTS — Malay text-to-speech" />
+  <meta name="twitter:description" content="8 MB Malay voices that run on a browser tab or one CPU thread." />
+  <meta name="twitter:image" content="https://suarify.github.io/kucing-tts-js/favicon.png" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -125,7 +143,7 @@
     body { background:#ffffff url('./brush.svg') no-repeat fixed center top; background-size:cover; font:16px/1.55 'Nunito',system-ui,sans-serif; }
     .wrap { max-width:892px; }
     .hero { padding-top:26px; }
-    .hero img.brand-cat { width:150px; height:150px; border:0; box-shadow:none; background:transparent; padding:0; border-radius:0; object-fit:contain; }
+    .hero img.brand-cat { width:136px; height:136px; flex:none; border:1px solid var(--line); background:#fff; border-radius:50%; padding:12px; object-fit:contain; box-shadow:0 8px 24px rgba(28,107,112,.14); }
     h1 { font:600 clamp(24px,4.4vw,34px)/1.05 'Kemplu','Nunito',sans-serif; color:var(--navy); }
     .eyebrow { font:600 13px 'Kemplu','Nunito',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-d); }
     .sub { color:#4d6b73; font-size:13px; }
@@ -185,7 +203,7 @@
     :root[data-theme="dark"] .voice-table td { border-top-color:var(--line); }
     :root[data-theme="dark"] .audio-out { background:#0d1a24; border-color:var(--line); }
     :root[data-theme="dark"] footer { background:linear-gradient(180deg,var(--tint),transparent); color:var(--muted); }
-    @media (max-width:700px) { .row { grid-template-columns:1fr; } .hero img.brand-cat { width:100px; height:100px; } }
+    @media (max-width:700px) { .row { grid-template-columns:1fr; } .hero img.brand-cat { width:104px; height:104px; padding:8px; } }
   </style>
 
   <script type="importmap">
