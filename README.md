@@ -5,9 +5,13 @@
 
 **Kucing TTS** — lightweight Malay text-to-speech for **browsers and Node.js**. One small ONNX file per voice, no API key, no server round-trip.
 
+**Live demo:** [suarify.github.io/kucing-tts-js](https://suarify.github.io/kucing-tts-js/) · [Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web)
+
+**Language:** Bahasa Melayu / Malay (`ms`) · **Size:** ~8 MB per voice · **Runs on:** CPU, WebGPU/WASM, Node.js 20+
+
 ![Kucing TTS browser demo](https://raw.githubusercontent.com/suarify/kucing-tts-js/main/docs/screenshot.jpg)
 
-Live demo: [https://suarify.github.io/kucing-tts-js/](https://suarify.github.io/kucing-tts-js/) · Original [Hugging Face Space](https://huggingface.co/spaces/Suarify/kucing-tts-web) · [Space files](https://huggingface.co/spaces/Suarify/kucing-tts-web/tree/main)
+Original Space files: [Hugging Face Space tree](https://huggingface.co/spaces/Suarify/kucing-tts-web/tree/main)
 
 ## Easy start
 
