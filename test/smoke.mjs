@@ -38,7 +38,7 @@ assert.ok(Object.keys(listFxPresets()).length === Object.keys(FX_PRESETS).length
 
 assert.equal(typeof Kucing.load, 'function');
 assert.equal(KecilTTS, Kucing);
-assert.equal(DEFAULT_MODEL, 'Suarify/kucing-tts-elena-0.1');
+assert.equal(DEFAULT_MODEL, 'Suarify/kucing-tts-elena-0.2');
 assert.ok(EXP_REPO.includes('expression'));
 assert.ok(Object.keys(EXP_STYLES).length >= 9);
 

@@ -9,7 +9,8 @@ let m;
 const rows = [];
 while ((m = re.exec(html))) rows.push({ key: m[1], name: m[2], sub: m[3], id: m[4] });
 
-const versions = rows.map((r) => `  ${r.key}: Object.freeze([{ id: '${r.id}', label: 'v0.1 (${r.name})' }]),`).join('\n');
+const versionOf = (id) => id.match(/-(v?\d+(?:\.\d+)?)$/)?.[1] ?? '0.2';
+const versions = rows.map((r) => `  ${r.key}: Object.freeze([{ id: '${r.id}', label: '${versionOf(r.id)} (${r.name})' }]),`).join('\n');
 const voices = rows.map((r) => {
   const exp = r.key.includes('_expression');
   const gender = exp ? 'expressive'
