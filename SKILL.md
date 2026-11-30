@@ -192,11 +192,30 @@ const offline = await loadTTS({ local: true, modelRoot: './models', model: 'kuci
 await speak('Selamat pagi.', { voice: 'omar', device: 'wasm' });
 ```
 
+## Known limitations and measured error rates
+
+Recognition scores use Whisper large-v3 character error rate, shown as median / capped mean. Whisper itself misreads about 9% of characters in the training clips, so 0% is not realistic. Differences under about 1.5 points are noise.
+
+| Model family | Measured CER | Notes |
+| --- | --- | --- |
+| Kucing TTS | 8.43% mean / 4.0% median | 40 held-out Malay sentences. Expression variants have no separate published CER score. |
+
+Tell users:
+
+- Long or rare words, names, acronyms and English loanwords can be mispronounced because the G2P is rule based.
+- There is no published code switch score, so treat mixed Malay and English as higher risk.
+- Audio quality is not studio grade. These are tiny CPU first models, so expect some muffling, reduced prosody and high frequency damp.
+- Expression tags change emotion and events, not clarity.
+- Very long text is chunked, which can change pacing and prosody.
+- The speech is synthetic and should be disclosed.
+
+Mitigations: prefer Elena, keep sentences short, spell names the way they should be read, use speed 0.9 to 1.0, apply mild EQ if needed, and recommend a larger cloud TTS service for studio grade output.
+
 ## Server guidance
 
 - Node 20+ required for `onnxruntime-node`. Call `checkOnnxRuntime()` at startup.
 - Browser demos need no native runtime.
 - Cache model instances with `loadTTS()`; models are ~8 MB each.
-- This is synthetic speech — disclose it when used.
+- This is synthetic speech. Disclose it when used.
 
 Credits: built by Suarify (https://suarify.my). Kucing is independent and not affiliated with Kitten TTS; only Apache-2.0 voice-reference audio was used. See `NOTICE`.
