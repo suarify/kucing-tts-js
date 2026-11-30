@@ -46,22 +46,22 @@ export {
 
 // All voices offered by the Kucing TTS web Space.
 export const VOICE_VERSIONS = Object.freeze({
-  elena: Object.freeze([{ id: 'Suarify/kucing-tts-elena-0.2', label: 'v0.1 (Elena)' }]),
-  omar: Object.freeze([{ id: 'Suarify/kucing-tts-omar-0.2', label: 'v0.1 (Omar)' }]),
-  gary: Object.freeze([{ id: 'Suarify/kucing-tts-gary-0.2', label: 'v0.1 (Gary)' }]),
-  eda: Object.freeze([{ id: 'Suarify/kucing-tts-eda-0.2', label: 'v0.1 (Eda)' }]),
-  gita: Object.freeze([{ id: 'Suarify/kucing-tts-gita-0.2', label: 'v0.1 (Gita)' }]),
-  gita_expression: Object.freeze([{ id: 'Suarify/kucing-tts-gita-expression-0.2', label: 'v0.1 (Gita Expression)' }]),
-  eda_expression: Object.freeze([{ id: 'Suarify/kucing-tts-eda-expression-0.2', label: 'v0.1 (Eda Expression)' }]),
-  elena_expression: Object.freeze([{ id: 'Suarify/kucing-tts-elena-expression-0.2', label: 'v0.1 (Elena Expression)' }]),
-  arif_expression: Object.freeze([{ id: 'Suarify/kucing-tts-arif-expression-0.2', label: 'v0.1 (Arif Expression)' }]),
-  omar_expression: Object.freeze([{ id: 'Suarify/kucing-tts-omar-expression-0.2', label: 'v0.1 (Omar Expression)' }]),
-  gary_expression: Object.freeze([{ id: 'Suarify/kucing-tts-gary-expression-0.2', label: 'v0.1 (Gary Expression)' }]),
-  danial: Object.freeze([{ id: 'Suarify/kucing-tts-danial-0.2', label: 'v0.1 (Danial)' }]),
-  danial_expression: Object.freeze([{ id: 'Suarify/kucing-tts-danial-expression-0.2', label: 'v0.1 (Danial Expression)' }]),
-  arif: Object.freeze([{ id: 'Suarify/kucing-tts-arif-0.2', label: 'v0.1 (Arif)' }]),
-  seri: Object.freeze([{ id: 'Suarify/kucing-tts-seri-0.2', label: 'v0.1 (Seri)' }]),
-  seri_expression: Object.freeze([{ id: 'Suarify/kucing-tts-seri-expression-0.2', label: 'v0.1 (Seri Expression)' }]),
+  elena: Object.freeze([{ id: 'Suarify/kucing-tts-elena-0.2', label: '0.2 (Elena)' }]),
+  omar: Object.freeze([{ id: 'Suarify/kucing-tts-omar-0.2', label: '0.2 (Omar)' }]),
+  gary: Object.freeze([{ id: 'Suarify/kucing-tts-gary-0.2', label: '0.2 (Gary)' }]),
+  eda: Object.freeze([{ id: 'Suarify/kucing-tts-eda-0.2', label: '0.2 (Eda)' }]),
+  gita: Object.freeze([{ id: 'Suarify/kucing-tts-gita-0.2', label: '0.2 (Gita)' }]),
+  gita_expression: Object.freeze([{ id: 'Suarify/kucing-tts-gita-expression-0.2', label: '0.2 (Gita Expression)' }]),
+  eda_expression: Object.freeze([{ id: 'Suarify/kucing-tts-eda-expression-0.2', label: '0.2 (Eda Expression)' }]),
+  elena_expression: Object.freeze([{ id: 'Suarify/kucing-tts-elena-expression-0.2', label: '0.2 (Elena Expression)' }]),
+  arif_expression: Object.freeze([{ id: 'Suarify/kucing-tts-arif-expression-0.2', label: '0.2 (Arif Expression)' }]),
+  omar_expression: Object.freeze([{ id: 'Suarify/kucing-tts-omar-expression-0.2', label: '0.2 (Omar Expression)' }]),
+  gary_expression: Object.freeze([{ id: 'Suarify/kucing-tts-gary-expression-0.2', label: '0.2 (Gary Expression)' }]),
+  danial: Object.freeze([{ id: 'Suarify/kucing-tts-danial-0.2', label: '0.2 (Danial)' }]),
+  danial_expression: Object.freeze([{ id: 'Suarify/kucing-tts-danial-expression-0.2', label: '0.2 (Danial Expression)' }]),
+  arif: Object.freeze([{ id: 'Suarify/kucing-tts-arif-0.2', label: '0.2 (Arif)' }]),
+  seri: Object.freeze([{ id: 'Suarify/kucing-tts-seri-0.2', label: '0.2 (Seri)' }]),
+  seri_expression: Object.freeze([{ id: 'Suarify/kucing-tts-seri-expression-0.2', label: '0.2 (Seri Expression)' }]),
 });
 
 const voiceInfo = (key, name, gender, sub, card, note, expressive = false) => Object.freeze({
