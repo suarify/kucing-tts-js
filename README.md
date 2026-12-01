@@ -15,7 +15,8 @@ Malay text to speech for browsers and Node.js. Each voice is one small ONNX file
 - Private by design. Synthesis runs locally with WebGPU or WASM, so typed text and audio do not leave the device.
 - No GPU needed. One CPU thread is enough for kiosks, edge devices and older laptops.
 - Malay, properly localized. Normalization and G2P are built in, including everyday Malaysian English words.
-- 16 voices. Eight standard speakers plus expression variants with emotion and event tags.
+- 16 voices. Eight standard speakers plus variants with tone presets and event clips.
+- Tone presets. [sedih], [gembira] and more change pitch, loudness and speaking rate; [ketawa] and friends are real clips. No tag uses the standard voice.
 
 Good fits include IVR and call centre prompts, voice bots, kiosks, offline helpers, accessible reading, e-learning and Node.js services that need speech without a cloud dependency.
 
@@ -58,7 +59,7 @@ for await (const pcm of stream('Selamat pagi, boleh saya bantu?', { voice: 'omar
 const wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);
 ```
 
-### Expression voices
+### Expression voices (tone presets)
 
 Expression voices are named like `elena_expression`, `omar_expression`, and `seri_expression`. Insert tags into the text and the package applies the matching style or event clip:
 
@@ -68,7 +69,7 @@ const { wav } = await speak('[marah] Awak jangan buat macam tu lagi!', {
 });
 ```
 
-Styles include `sedih`, `gembira`, `marah`, `takut`, `terkejut`, `tenang`, `keliru`, `kecewa`, `penat`. Events include `ketawa`, `hela`, `nangis`, `tercungap`.
+Tone presets include `sedih`, `gembira`, `marah`, `takut`, `terkejut`, `tenang`, `keliru`, `kecewa`, `penat`; they change pitch, loudness and speed, not acted emotion. Events include `ketawa`, `hela`, `nangis`, `tercungap` and play real clips. With no tag the model uses the standard voice.
 
 For a full agent guide with use cases, voice tables, effect knobs and many examples, read [SKILL.md](https://github.com/suarify/kucing-tts-js/blob/main/SKILL.md).
 

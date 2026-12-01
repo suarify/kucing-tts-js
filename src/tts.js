@@ -15,11 +15,13 @@ export const SAMPLE_RATE = 24000;
 export const DEFAULT_MODEL = 'Suarify/kucing-tts-elena-0.2';
 export const EXP_REPO = 'Suarify/kucing-tts-seri-expression-0.2';
 // f0_scale and energy multipliers used by the expression model in the HF Space.
+// [f0_scale, energy, rate]. These are tone presets on the same voice, not acted emotion:
+// they shift pitch, output loudness and speaking rate.
 export const EXP_STYLES = Object.freeze({
-  sedih: [0.88, 0.80], gembira: [1.08, 1.10], marah: [0.95, 1.20],
-  takut: [1.12, 0.90], terkejut: [1.20, 1.20], tenang: [0.96, 0.90],
-  keliru: [1.04, 0.85], bingung: [1.04, 0.85], kecewa: [0.90, 0.72],
-  penat: [0.92, 0.75],
+  sedih: [0.80, 0.72, 0.90], gembira: [1.16, 1.18, 1.07], marah: [0.94, 1.30, 1.05],
+  takut: [1.22, 0.82, 1.04], terkejut: [1.28, 1.25, 1.08], tenang: [0.92, 0.85, 0.88],
+  keliru: [1.10, 0.82, 0.96], bingung: [1.10, 0.82, 0.96], kecewa: [0.84, 0.65, 0.88],
+  penat: [0.86, 0.70, 0.84],
 });
 export const EXP_EVENTS = Object.freeze(['ketawa', 'hela', 'nangis', 'tercungap']);
 const MAX_PHONEMES = 400;                       // trained on single sentences of at most 400 phonemes
@@ -102,9 +104,12 @@ export class Kucing {
     const { Tensor } = this.tf;
     const ids = this.ids(phonemes);
     const input_ids = new Tensor('int64', BigInt64Array.from(ids, (v) => BigInt(v)), [1, ids.length]);
-    const feed = { input_ids, speed: new Tensor('float32', new Float32Array([speed]), [1]) };
+    let f0 = 1, energy = 1, rate = 1;
+    if (this.expressive && style && EXP_STYLES[style]) [f0, energy, rate] = EXP_STYLES[style];
+    // clamp the combined rate so a fast preset plus a high speed option cannot clip consonants
+    const eff = Math.min(1.1, Math.max(0.6, speed * rate));
+    const feed = { input_ids, speed: new Tensor('float32', new Float32Array([eff]), [1]) };
     if (this.expressive) {
-      const [f0, energy] = style && EXP_STYLES[style] ? EXP_STYLES[style] : [1, 1];
       feed.f0_scale = new Tensor('float32', new Float32Array([f0]), [1]);
       feed.energy = new Tensor('float32', new Float32Array([energy]), [1]);
     }
