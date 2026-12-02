@@ -34,7 +34,7 @@ const { audio, sampleRate, wav } = await speak(
 | --- | --- | --- | --- |
 | Call centre / IVR prompts | `elena` (default, female) or `omar` (male) | `speed: 0.95`, effects `Warm + presence` | Clear, calm, professional. |
 | Conversational agent / chatbot | `gary` (androgynous) or `eda` (soft female) | `speed: 1`, effects `Haas double` | Natural back-and-forth feel. |
-| Emotional / expressive agent | `seri_expression`, `elena_expression`, etc. | Tags `[marah]`, `[gembira]`, `[sedih]` | See expression section. |
+| Expressive agent | `seri_expression`, `elena_expression`, etc. | `style: 'marah'`, `'gembira'`, `'sedih'` | Tone presets, not acted emotion. |
 | Audiobook / narration | `gita` or `eda` | `speed: 0.9`, effects `Small room` | Slower, warmer, light reverb. |
 | Malaysia Chinese / mixed-name text | `danial` or `arif` | `speed: 0.95` | Natural male-range F0. |
 | Kiosk / Raspberry Pi / offline | any standard voice | `device: 'wasm'`, no effects | One CPU thread, no GPU. |
@@ -56,7 +56,7 @@ Expression model ids: `Suarify/kucing-tts-<key>-expression-0.2`
 | `gita` | Soft female, gentle | `gita_expression` | Audiobooks. |
 | `danial` | Male, natural range | `danial_expression` | Long-form narration. |
 | `arif` | Male, F0 scaled down | `arif_expression` | Deeper male tone. |
-| `seri` | Soft female, clear and bright | `seri_expression` | Voiceover, emotional agents. |
+| `seri` | Soft female, clear and bright | `seri_expression` | Voiceover, expressive tone presets. |
 
 Get the full catalogue at runtime:
 
@@ -76,34 +76,34 @@ await speak('Selamat pagi.', { model: 'Suarify/kucing-tts-elena-0.2' });
 await speak('Selamat pagi.', { voice: 'elena_expression', style: 'tenang' });
 ```
 
-## Expression voices and tags
+## Expression voices and tone presets
 
-Expression voices understand inline tags. The package parses them, applies the style to the speech segment, and fetches event audio clips from the model repo.
+Expression model ids end in `-expression-0.2`. The package takes a `style` option. Each preset sets three multipliers on the same voice: `f0_scale`, `energy` and `rate`. These are tone presets, not acted emotion, and no preset falls back to the standard voice. With no `style`, all three stay at 1.
 
-Style tags (from `EXP_STYLES`):
+| Tag | f0_scale | energy | rate | Reads as |
+| --- | ---: | ---: | ---: | --- |
+| `[sedih]` | 0.80 | 0.72 | 0.90 | Lower and softer, slower |
+| `[gembira]` | 1.16 | 1.18 | 1.07 | Higher and brighter, faster |
+| `[marah]` | 0.94 | 1.30 | 1.05 | Louder, slightly faster |
+| `[takut]` | 1.22 | 0.82 | 1.04 | Higher and softer |
+| `[terkejut]` | 1.28 | 1.25 | 1.08 | Highest and loudest |
+| `[tenang]` | 0.92 | 0.85 | 0.88 | Lower and slower |
+| `[keliru]` / `[bingung]` | 1.10 | 0.82 | 0.96 | Higher and softer |
+| `[kecewa]` | 0.84 | 0.65 | 0.88 | Lower, quietest, slower |
+| `[penat]` | 0.86 | 0.70 | 0.84 | Lower, quiet, slowest |
 
-| Tag | Effect | Sample sentence |
-| --- | --- | --- |
-| `[sedih]` | Sad, lower energy | `[sedih] Aduh, sedihnya saya dengar berita tu...` |
-| `[gembira]` | Happy, brighter | `[gembira] Wah, seronoknya! Saya gembira sangat!` |
-| `[marah]` | Angry, higher energy | `[marah] Awak jangan buat macam tu lagi!` |
-| `[takut]` | Fearful | `[takut] Eh, saya takut... lampu tu padam tadi.` |
-| `[terkejut]` | Surprised | `[terkejut] Wah, betul ke? Saya terkejut!` |
-| `[tenang]` | Calm | `[tenang] Ambil masa, semua akan okay.` |
-| `[keliru]` / `[bingung]` | Confused | `[keliru] Eh, saya pun tak faham... apa maksud awak tadi?` |
-| `[kecewa]` | Disappointed | `[kecewa] Saya kecewa sangat dengan hasilnya.` |
-| `[penat]` | Tired | `[penat] Aduh, saya penat... dah lari tadi.` |
-
-Event tags (from `EXP_EVENTS`): `[ketawa]` (laugh), `[hela]` (sigh), `[nangis]` (cry), `[tercungap]` (panting). These insert short recorded clips.
+`rate` is folded into `speed` before synthesis. The combined value is clamped to 0.6 to 1.1, so a fast preset plus a high `speed` cannot clip consonants.
 
 ```js
-const { wav } = await speak('[marah] Awak jangan buat macam tu lagi! [hela]', {
+const { wav } = await speak('Awak jangan buat macam tu lagi!', {
   voice: 'seri_expression',
-  speed: 1,
+  style: 'marah',
 });
 ```
 
-Styles persist until the next style tag; events do not change the current style.
+Events from `EXP_EVENTS` are `ketawa` (laugh), `hela` (sigh), `nangis` (cry) and `tercungap` (panting). These are clip names, not model settings. The [live demo](https://suarify.github.io/kucing-tts-js/) parses inline `[tag]` text, keeps the current style until the next style tag, and fetches `events/<tag>.wav` from the model repo.
+
+The npm package does not parse inline tags or load event clips. Pass `style` directly, one call per segment, and mix the audio yourself if you need events.
 
 ## Streaming
 
@@ -117,7 +117,7 @@ for await (const pcm of stream('Selamat pagi, boleh saya bantu?', { voice: 'omar
 const wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);
 ```
 
-Streaming works with expression voices too; tags are parsed before synthesis.
+Streaming works with expression voices too. `stream()` takes one `style` value for the whole stream, so use separate calls for different presets.
 
 ## Effects chain
 
@@ -205,7 +205,7 @@ Tell users:
 - Long or rare words, names, acronyms and English loanwords can be mispronounced because the G2P is rule based.
 - There is no published code switch score, so treat mixed Malay and English as higher risk.
 - Audio quality is not studio grade. These are tiny CPU first models, so expect some muffling, reduced prosody and high frequency damp.
-- Expression tags change emotion and events, not clarity.
+- Tone presets change pitch, loudness and rate, and event tags play clips in the demo. Neither makes speech clearer.
 - Very long text is chunked, which can change pacing and prosody.
 - The speech is synthetic and should be disclosed.
 
