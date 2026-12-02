@@ -122,6 +122,44 @@ Common options include `voice`, `model`, `version`, `speed`, `style`, `effects`,
 
 Node inference uses the native `onnxruntime-node` binding, Node 20+. Call `checkOnnxRuntime()` at startup. Browsers use WASM or WebGPU and need no native runtime.
 
+## Technical specifications
+
+Numbers below come from the published model cards. They are measured on the released ONNX weights, not on a different training checkpoint.
+
+| Spec | Value |
+| --- | --- |
+| Inference parameters | 3.65 M (about 4 M) |
+| ONNX file | 8.06 MB, int8 weights with fp16 constants and generated DFT bases |
+| Total model repo | about 8.7 MB including G2P, config and inference code |
+| Output | 24 kHz mono, float32 |
+| CPU speed | about 24x real time on one ONNX Runtime thread |
+| Browser speed | about 4.4x real time on WASM |
+| Runtime | WebGPU or WASM in the browser, ONNX Runtime in Node.js |
+| Voices | 16 model ids, 8 standard speakers and 8 expression variants |
+
+### Recognition benchmark
+
+Measured with Whisper large-v3 on 40 held-out Malay sentences that were never used in training. Character error rate, lower is better.
+
+| Reference | Mean CER | Median CER |
+| --- | ---: | ---: |
+| Kucing student | 8.43% | 4.0% |
+| Teacher clips | 11.64% | 4.85% |
+
+```mermaid
+xychart-beta
+    title "CER on 40 held-out Malay sentences (lower is better)"
+    x-axis ["Student mean", "Student median", "Teacher mean", "Teacher median"]
+    y-axis "Character error rate (%)" 0 --> 12
+    bar [8.43, 4.0, 11.64, 4.85]
+```
+
+CER is not WER. Whisper transcription is an imperfect proxy for human listening. There is no published UTMOS or listening test for Kucing, and the expression variants have no separate CER score. An unmeasured cell means unknown, not zero.
+
+### Signal path
+
+Malay text is normalized and converted to phonemes by a bundled rule based G2P, then rendered by one ONNX acoustic and decoder model into a 24 kHz waveform. Everything runs on the device. The same weights power the browser demo and the Node.js API.
+
 ## Known limitations and measured error rates
 
 Recognition scores use Whisper large-v3 character error rate, shown as median / capped mean. Whisper itself misreads about 9% of characters in the training clips, so 0% is not realistic. Differences under about 1.5 points are noise.
