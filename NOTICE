@@ -5,6 +5,12 @@ JavaScript adapted from the Kucing TTS Hugging Face Space:
   https://huggingface.co/spaces/Suarify/kucing-tts-web
 The Space and this package are Apache-2.0.
 
+Model lineage and credits: the voices were trained on Chatterbox-cloned Malay
+teacher audio with a Paradee style source-filter head. The Elena voice target
+came from reference audio synthesized with the Apache-2.0 Kitten TTS 2 pico-en
+Eleanor voice vector. No Kitten weights, code or voice vectors are
+redistributed in this package.
+
 ONNX models are downloaded at runtime from Hugging Face and NOT included.
 As of the Space commit "Switch Space to WebGPU-safe 0.2 voices", all voices use
 the 0.2 WebGPU-safe export (no float64 ops, clamped int64 slice bounds):
@@ -19,6 +25,11 @@ the 0.2 WebGPU-safe export (no float64 ops, clamped int64 slice bounds):
   Suarify/kucing-tts-seri-0.2       Apache-2.0
   plus *_expression-0.2 variants    Apache-2.0
 
+G2P lexicon attribution:
+The embedded Malay G2P lexicon in src/g2p/data.js is derived from Wiktionary
+data and is licensed CC BY-SA 4.0.
+  https://creativecommons.org/licenses/by-sa/4.0/
+
 Expression models accept style tags via f0_scale / energy inputs (EXP_STYLES,
 EXP_EVENTS). Inference uses @huggingface/transformers and ONNX Runtime.
-Built by Suarify — https://suarify.my
+Built by Suarify, https://suarify.my
