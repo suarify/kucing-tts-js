@@ -61,15 +61,16 @@ const wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);
 
 ### Expression voices (tone presets)
 
-Expression voices are named like `elena_expression`, `omar_expression`, and `seri_expression`. Insert tags into the text and the package applies the matching style or event clip:
+Expression voices are named like `elena_expression`, `omar_expression`, and `seri_expression`. The package applies a tone preset through the `style` option. Inline `[tag]` parsing and event clip playback live in the [live demo](https://suarify.github.io/kucing-tts-js/), not in the library.
 
 ```js
-const { wav } = await speak('[marah] Awak jangan buat macam tu lagi!', {
+const { wav } = await speak('Awak jangan buat macam tu lagi!', {
   voice: 'seri_expression',
+  style: 'marah',
 });
 ```
 
-Tone presets include `sedih`, `gembira`, `marah`, `takut`, `terkejut`, `tenang`, `keliru`, `kecewa`, `penat`; they change pitch, loudness and speed, not acted emotion. Events include `ketawa`, `hela`, `nangis`, `tercungap` and play real clips. With no tag the model uses the standard voice.
+Tone presets include `sedih`, `gembira`, `marah`, `takut`, `terkejut`, `tenang`, `keliru`, `kecewa`, `penat`. Each sets pitch, loudness and speaking rate, not acted emotion. Events include `ketawa`, `hela`, `nangis`, `tercungap` and play real clips in the demo. Without a preset the expression model runs at neutral pitch, loudness and rate, so it still differs from the standard voice.
 
 For a full agent guide with use cases, voice tables, effect knobs and many examples, read [SKILL.md](https://github.com/suarify/kucing-tts-js/blob/main/SKILL.md).
 
@@ -156,6 +157,25 @@ xychart-beta
 
 CER is not WER. Whisper transcription is an imperfect proxy for human listening. There is no published UTMOS or listening test for Kucing, and the expression variants have no separate CER score. An unmeasured cell means unknown, not zero.
 
+### Size in the Suarify family
+
+Both packages ship one ONNX file per voice. Kucing uses the lighter acoustic stack, Kecil carries about twice the parameters.
+
+| Family | Inference parameters | ONNX file |
+| --- | ---: | ---: |
+| Kucing TTS | 3.65 M | 8.06 MB |
+| Kecil TTS | 7.9 M | 8.47 MB |
+
+```mermaid
+xychart-beta
+    title "Inference parameters per voice (millions)"
+    x-axis ["Kucing TTS", "Kecil TTS"]
+    y-axis "Parameters (M)" 0 --> 10
+    bar [3.65, 7.9]
+```
+
+See [Kecil TTS](https://github.com/suarify/kecil-tts-js) for the other family.
+
 ### Signal path
 
 Malay text is normalized and converted to phonemes by a bundled rule based G2P, then rendered by one ONNX acoustic and decoder model into a 24 kHz waveform. Everything runs on the device. The same weights power the browser demo and the Node.js API.
@@ -173,7 +193,7 @@ Caveats users should know:
 - Long or rare words, names, acronyms and English loanwords can be mispronounced because the G2P is rule based.
 - There is no published code switch score, so treat mixed Malay and English as higher risk.
 - Audio quality is not studio grade. These are tiny CPU first models, so expect some muffling, reduced prosody and high frequency damp.
-- Expression tags change emotion and events, not clarity.
+- Tone presets change pitch, loudness and rate, and event tags play clips in the demo. Neither makes speech clearer.
 - Very long text is chunked, which can change pacing and prosody.
 - Synthetic speech should be disclosed to listeners.
 
