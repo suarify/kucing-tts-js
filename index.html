@@ -599,7 +599,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     }
     $('voiceList').appendChild(table);
 
-    const BASE_KEYS = ['elena', 'omar', 'gary', 'eda', 'gita', 'danial', 'arif', 'seri'];
+    const BASE_KEYS = ['seri', 'arif', 'gita', 'danial', 'elena', 'omar', 'eda', 'gary'];
     $('voice').innerHTML = '';
     for (const key of BASE_KEYS) {
       const v = voices.find((x) => x.key === key);
