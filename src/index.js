@@ -46,22 +46,22 @@ export {
 
 // All voices offered by the Kucing TTS web Space.
 export const VOICE_VERSIONS = Object.freeze({
+  seri: Object.freeze([{ id: 'Suarify/kucing-tts-seri-0.2', label: '0.2 (Seri)' }]),
+  arif: Object.freeze([{ id: 'Suarify/kucing-tts-arif-0.2', label: '0.2 (Arif)' }]),
+  gita: Object.freeze([{ id: 'Suarify/kucing-tts-gita-0.2', label: '0.2 (Gita)' }]),
+  danial: Object.freeze([{ id: 'Suarify/kucing-tts-danial-0.2', label: '0.2 (Danial)' }]),
   elena: Object.freeze([{ id: 'Suarify/kucing-tts-elena-0.2', label: '0.2 (Elena)' }]),
   omar: Object.freeze([{ id: 'Suarify/kucing-tts-omar-0.2', label: '0.2 (Omar)' }]),
-  gary: Object.freeze([{ id: 'Suarify/kucing-tts-gary-0.2', label: '0.2 (Gary)' }]),
   eda: Object.freeze([{ id: 'Suarify/kucing-tts-eda-0.2', label: '0.2 (Eda)' }]),
-  gita: Object.freeze([{ id: 'Suarify/kucing-tts-gita-0.2', label: '0.2 (Gita)' }]),
-  gita_expression: Object.freeze([{ id: 'Suarify/kucing-tts-gita-expression-0.2', label: '0.2 (Gita Expression)' }]),
-  eda_expression: Object.freeze([{ id: 'Suarify/kucing-tts-eda-expression-0.2', label: '0.2 (Eda Expression)' }]),
-  elena_expression: Object.freeze([{ id: 'Suarify/kucing-tts-elena-expression-0.2', label: '0.2 (Elena Expression)' }]),
-  arif_expression: Object.freeze([{ id: 'Suarify/kucing-tts-arif-expression-0.2', label: '0.2 (Arif Expression)' }]),
-  omar_expression: Object.freeze([{ id: 'Suarify/kucing-tts-omar-expression-0.2', label: '0.2 (Omar Expression)' }]),
-  gary_expression: Object.freeze([{ id: 'Suarify/kucing-tts-gary-expression-0.2', label: '0.2 (Gary Expression)' }]),
-  danial: Object.freeze([{ id: 'Suarify/kucing-tts-danial-0.2', label: '0.2 (Danial)' }]),
-  danial_expression: Object.freeze([{ id: 'Suarify/kucing-tts-danial-expression-0.2', label: '0.2 (Danial Expression)' }]),
-  arif: Object.freeze([{ id: 'Suarify/kucing-tts-arif-0.2', label: '0.2 (Arif)' }]),
-  seri: Object.freeze([{ id: 'Suarify/kucing-tts-seri-0.2', label: '0.2 (Seri)' }]),
+  gary: Object.freeze([{ id: 'Suarify/kucing-tts-gary-0.2', label: '0.2 (Gary)' }]),
   seri_expression: Object.freeze([{ id: 'Suarify/kucing-tts-seri-expression-0.2', label: '0.2 (Seri Expression)' }]),
+  arif_expression: Object.freeze([{ id: 'Suarify/kucing-tts-arif-expression-0.2', label: '0.2 (Arif Expression)' }]),
+  gita_expression: Object.freeze([{ id: 'Suarify/kucing-tts-gita-expression-0.2', label: '0.2 (Gita Expression)' }]),
+  danial_expression: Object.freeze([{ id: 'Suarify/kucing-tts-danial-expression-0.2', label: '0.2 (Danial Expression)' }]),
+  elena_expression: Object.freeze([{ id: 'Suarify/kucing-tts-elena-expression-0.2', label: '0.2 (Elena Expression)' }]),
+  omar_expression: Object.freeze([{ id: 'Suarify/kucing-tts-omar-expression-0.2', label: '0.2 (Omar Expression)' }]),
+  eda_expression: Object.freeze([{ id: 'Suarify/kucing-tts-eda-expression-0.2', label: '0.2 (Eda Expression)' }]),
+  gary_expression: Object.freeze([{ id: 'Suarify/kucing-tts-gary-expression-0.2', label: '0.2 (Gary Expression)' }]),
 });
 
 const voiceInfo = (key, name, gender, sub, card, note, expressive = false) => Object.freeze({
@@ -69,22 +69,22 @@ const voiceInfo = (key, name, gender, sub, card, note, expressive = false) => Ob
 });
 
 export const VOICES = Object.freeze({
+  seri: voiceInfo('seri', 'Seri', 'female', 'soft female voice, clear and bright', 'https://huggingface.co/Suarify/kucing-tts-seri-0.2', 'Independent Suarify model.', false),
+  arif: voiceInfo('arif', 'Arif', 'male', 'male voice, natural male pitch', 'https://huggingface.co/Suarify/kucing-tts-arif-0.2', 'Independent Suarify model.', false),
+  gita: voiceInfo('gita', 'Gita', 'female', 'soft female voice, gentle and clear', 'https://huggingface.co/Suarify/kucing-tts-gita-0.2', 'Independent Suarify model.', false),
+  danial: voiceInfo('danial', 'Danial', 'male', 'male voice, natural male pitch', 'https://huggingface.co/Suarify/kucing-tts-danial-0.2', 'Independent Suarify model.', false),
   elena: voiceInfo('elena', 'Elena', 'female', 'female voice, calm and clear', 'https://huggingface.co/Suarify/kucing-tts-elena-0.2', 'Independent Suarify model.', false),
   omar: voiceInfo('omar', 'Omar', 'male', 'male voice, natural male pitch', 'https://huggingface.co/Suarify/kucing-tts-omar-0.2', 'Independent Suarify model.', false),
-  gary: voiceInfo('gary', 'Gary', 'androgynous', 'androgynous voice, light, text-side F0', 'https://huggingface.co/Suarify/kucing-tts-gary-0.2', 'Independent Suarify model.', false),
   eda: voiceInfo('eda', 'Eda', 'female', 'soft female voice, warm and calm', 'https://huggingface.co/Suarify/kucing-tts-eda-0.2', 'Independent Suarify model.', false),
-  gita: voiceInfo('gita', 'Gita', 'female', 'soft female voice, gentle and clear', 'https://huggingface.co/Suarify/kucing-tts-gita-0.2', 'Independent Suarify model.', false),
-  gita_expression: voiceInfo('gita_expression', 'Gita Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-gita-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
-  eda_expression: voiceInfo('eda_expression', 'Eda Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-eda-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
-  elena_expression: voiceInfo('elena_expression', 'Elena Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-elena-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
-  arif_expression: voiceInfo('arif_expression', 'Arif Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-arif-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
-  omar_expression: voiceInfo('omar_expression', 'Omar Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-omar-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
-  gary_expression: voiceInfo('gary_expression', 'Gary Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-gary-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
-  danial: voiceInfo('danial', 'Danial', 'male', 'male voice, natural male pitch', 'https://huggingface.co/Suarify/kucing-tts-danial-0.2', 'Independent Suarify model.', false),
-  danial_expression: voiceInfo('danial_expression', 'Danial Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-danial-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
-  arif: voiceInfo('arif', 'Arif', 'male', 'male voice, natural male pitch', 'https://huggingface.co/Suarify/kucing-tts-arif-0.2', 'Independent Suarify model.', false),
-  seri: voiceInfo('seri', 'Seri', 'female', 'soft female voice, clear and bright', 'https://huggingface.co/Suarify/kucing-tts-seri-0.2', 'Independent Suarify model.', false),
+  gary: voiceInfo('gary', 'Gary', 'androgynous', 'androgynous voice, light, text-side F0', 'https://huggingface.co/Suarify/kucing-tts-gary-0.2', 'Independent Suarify model.', false),
   seri_expression: voiceInfo('seri_expression', 'Seri Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-seri-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
+  arif_expression: voiceInfo('arif_expression', 'Arif Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-arif-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
+  gita_expression: voiceInfo('gita_expression', 'Gita Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-gita-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
+  danial_expression: voiceInfo('danial_expression', 'Danial Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-danial-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
+  elena_expression: voiceInfo('elena_expression', 'Elena Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-elena-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
+  omar_expression: voiceInfo('omar_expression', 'Omar Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-omar-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
+  eda_expression: voiceInfo('eda_expression', 'Eda Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-eda-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
+  gary_expression: voiceInfo('gary_expression', 'Gary Expression', 'expressive', 'tone presets: pitch, loudness, speed', 'https://huggingface.co/Suarify/kucing-tts-gary-expression-0.2', 'Tone presets: pitch, loudness and speed. No tag uses the standard voice.', true),
 });
 
 export const DEFAULT_VOICE = 'elena';

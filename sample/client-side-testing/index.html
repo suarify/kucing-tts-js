@@ -266,6 +266,7 @@
 const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'elena' });
 new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</code></pre>
         <button id="copyQuick">Copy</button>
+        <p class="note" style="margin:10px 0 0">Python: <code>from kucing import Elena; audio = Elena('model.onnx')('Assalamualaikum, selamat pagi.')</code> &middot; <a href="https://github.com/suarify/kucing-tts-js/blob/main/sample/python/kucing_tts_example.py">full sample ↗</a></p>
       </div>
     </div>
 
@@ -274,7 +275,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       <div class="details-body">
       <div class="text-wrap">
         <label><span data-i18n="text">Text</span>
-          <textarea id="text" disabled>Assalamualaikum, selamat pagi! Boleh saya bantu encik dengan bayaran RM1,250.50. Jangan lupa juga ya, temu janji pukul empat petang nanti, kita berjumpa di Subang Jaya.</textarea>
+          <textarea id="text" disabled spellcheck="false" autocorrect="off" autocapitalize="off">Assalamualaikum, selamat pagi.</textarea>
         </label>
         <div id="exprSamples" class="expr-tags" hidden></div>
         <div id="exprTags" class="expr-tags" hidden></div>
@@ -294,14 +295,14 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       <div class="row">
         <label><span data-i18n="speaker">Speaker</span>
           <select id="voice" disabled>
-            <option value="elena">Elena — female · default</option>
-            <option value="omar">Omar — male</option>
-            <option value="gary">Gary — androgynous</option>
-            <option value="eda">Eda — soft female</option>
+            <option value="seri">Seri — soft female</option>
+            <option value="arif">Arif — male</option>
             <option value="gita">Gita — soft female</option>
             <option value="danial">Danial — male</option>
-            <option value="arif">Arif — male</option>
-            <option value="seri">Seri — soft female</option>
+            <option value="elena">Elena — female · default</option>
+            <option value="omar">Omar — male</option>
+            <option value="eda">Eda — soft female</option>
+            <option value="gary">Gary — androgynous</option>
           </select>
         </label>
         <label><span data-i18n="version">Version</span> <select id="version" disabled></select></label>
@@ -598,7 +599,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     }
     $('voiceList').appendChild(table);
 
-    const BASE_KEYS = ['elena', 'omar', 'gary', 'eda', 'gita', 'danial', 'arif', 'seri'];
+    const BASE_KEYS = ['seri', 'arif', 'gita', 'danial', 'elena', 'omar', 'eda', 'gary'];
     $('voice').innerHTML = '';
     for (const key of BASE_KEYS) {
       const v = voices.find((x) => x.key === key);
