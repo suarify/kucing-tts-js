@@ -9,6 +9,11 @@
 
 Malay text to speech for browsers and Node.js. Each voice is one small ONNX file, about 8 MB, so pages load fast and synthesis runs on the device. No API key, no account, no per request cost.
 
+<!-- meta description -->
+> **Kucing TTS** — lightweight, offline **Malay (Bahasa Melayu)** text-to-speech for browsers and Node.js. 16 small ONNX voices (~8 MB each), WebGPU/WASM, no API key, expression tone presets, built-in G2P, powered by transformers.js + Suarify.
+
+**Keywords:** tts, text-to-speech, speech-synthesis, Malay, Bahasa Melayu, Bahasa Malaysia, Malaysian TTS, Malay TTS, offline TTS, local TTS, on-device, no cloud, ONNX, transformers.js, Hugging Face, WebGPU, WASM, Node.js, browser, edge AI, 8MB, small model, lightweight, expression, tone presets, voice bot, chatbot, IVR, kiosk, accessibility, G2P, WAV, streaming, Kucing TTS, Suarify. (Full machine-readable list in [`package.json`](package.json).)
+
 ## Why Kucing TTS
 
 - Small and fast. A single voice model loads in a browser tab and starts speaking quickly on a normal laptop.
