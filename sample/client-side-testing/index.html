@@ -127,6 +127,9 @@
     .voice-table { width:100%; border-collapse:collapse; font-size:.88rem; }
     .voice-table td { border-top:1px solid var(--line); padding:9px 6px; vertical-align:top; }
     .voice-table .voice-cat, img.voice-cat { width:42px; height:48px; object-fit:contain; flex:none; border-radius:10px; background:#f8fbfb; border:1px solid var(--line); padding:2px; }
+    .talking-cat-wrap { display:flex; justify-content:center; margin:0 0 6px; }
+    .voice-cat.talking { width:64px; height:72px; opacity:0; transition:opacity .15s ease; }
+    .voice-cat.talking.on { opacity:1; }
     label.voice-pick { display:flex; align-items:center; gap:8px; }
     .chip { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.72rem; background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:2px 8px; margin:2px 3px 0 0; }
     /* syntax colors */
@@ -296,7 +299,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
 
       <div class="row">
         <label class="voice-pick"><span data-i18n="speaker">Speaker</span>
-          <img id="voiceAvatar" class="voice-cat" src="./cat-personas/elena.webp" alt="" />
+          <img id="voiceAvatar" class="voice-cat" src="./cat-personas/elena-still.webp" alt="" />
           <select id="voice" disabled>
             <option value="seri">Seri — soft female</option>
             <option value="arif">Arif — male</option>
@@ -331,6 +334,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </div>
 
       <div id="audioOut" class="audio-out" hidden>
+        <div class="talking-cat-wrap"><img id="talkingCat" class="voice-cat talking" src="./cat-personas/elena-still.webp" alt="" /></div>
         <canvas id="wave" width="800" height="74"></canvas>
         <div class="audio-meta">
           <span id="duration" class="muted"></span>
@@ -590,7 +594,10 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
       const avatarCell = document.createElement('td');
       const cat = document.createElement('img');
       cat.className = 'voice-cat';
-      cat.src = `./cat-personas/${v.key.replace('_expression', '')}.webp`;
+      const catBase = v.key.replace('_expression', '');
+      cat.src = `./cat-personas/${catBase}-still.webp`;
+      cat.addEventListener('pointerenter', () => { cat.src = `./cat-personas/${catBase}.webp`; });
+      cat.addEventListener('pointerleave', () => { cat.src = `./cat-personas/${catBase}-still.webp`; });
       cat.alt = '';
       avatarCell.appendChild(cat);
       const name = document.createElement('td');
@@ -618,12 +625,18 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
       $('voice').appendChild(o);
     }
     $('voice').value = 'elena';
+    function voiceBase() { return ($('voice').value || 'elena').replace('_expression', ''); }
     function updateVoiceAvatar() {
       const a = $('voiceAvatar');
-      if (a) a.src = `./cat-personas/${($('voice').value || 'elena').replace('_expression', '')}.webp`;
+      if (a) a.src = `./cat-personas/${voiceBase()}-still.webp`;
     }
     updateVoiceAvatar();
     $('voice').addEventListener('change', updateVoiceAvatar);
+    const va = $('voiceAvatar');
+    if (va) {
+      va.addEventListener('pointerenter', () => { va.src = `./cat-personas/${voiceBase()}.webp`; });
+      va.addEventListener('pointerleave', () => { va.src = `./cat-personas/${voiceBase()}-still.webp`; });
+    }
 
     // Expression is presented as a version, e.g. "Elena" or "Elena-with-expression".
     function fillVersions() {
@@ -638,7 +651,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
         $('version').appendChild(o);
       };
       add(base.versions[0].id, base.name);
-      if (exp) add(exp.versions[0].id, `${base.name}-with-expression`);
+      if (exp) add(exp.versions[0].id, `${base.name}-with-expression (experimental)`);
     }
 
     function isExpression() {
@@ -880,11 +893,22 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         speed: Number($('speed').value),
       };
     }
+    function setTalkingCat(on) {
+      const tc = $('talkingCat');
+      if (!tc) return;
+      const src = `./cat-personas/${voiceBase()}${on ? '' : '-still'}.webp`;
+      if (tc.getAttribute('src') !== src) tc.setAttribute('src', src);
+      tc.classList.toggle('on', !!on);
+    }
     function playAndShow(audio, sampleRate) {
       lastAudio = audio;
       currentWav = encodeWav(audio, sampleRate);
       $('player').src = URL.createObjectURL(new Blob([currentWav], { type: 'audio/wav' }));
-      $('player').play().catch(() => log('Autoplay was blocked — press play in the audio control.'));
+      const player = $('player');
+      player.pause();
+      player.onpause = () => setTalkingCat(false);
+      player.onended = () => setTalkingCat(false);
+      player.play().then(() => setTalkingCat(true)).catch(() => log('Autoplay was blocked - press play in the audio control.'));
       $('audioOut').hidden = false;
       $('duration').textContent = `${(audio.length / sampleRate).toFixed(2)} s · ${audio.length.toLocaleString()} samples · ${sampleRate} Hz`;
       drawWave(audio);
