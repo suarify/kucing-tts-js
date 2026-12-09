@@ -8,7 +8,7 @@ Use this skill when a user wants **Malay (Bahasa Melayu) text-to-speech** in a b
 
 ## What it is
 
-- Compact Malay TTS: each voice is one ~8 MB ONNX file (3.65M parameters, int8 weights, WebGPU-safe `0.2` export).
+- Compact Malay TTS: each voice is one ~8 MB ONNX file (about 7.9M int8 weights, 8.46 MB file, WebGPU-safe `0.2` export).
 - Runs locally with WebGPU/WASM in browsers, or on one CPU thread in Node.js 20+. No API key, no account, no per-request cost, nothing typed leaves the device.
 - 16 voices: 8 standard + 8 expression variants.
 - Demo: https://suarify.github.io/kucing-tts-js/ · HF Space: https://huggingface.co/spaces/Suarify/kucing-tts-web · npm: https://www.npmjs.com/package/@suarify/kucing-tts
@@ -202,7 +202,7 @@ Recognition scores use Whisper large-v3 character error rate, shown as median / 
 
 | Model family | Measured CER | Notes |
 | --- | --- | --- |
-| Kucing TTS | 8.43% mean / 4.0% median | 40 held-out Malay sentences. Expression variants have no separate published CER score. |
+| Kucing TTS (Elena) | 8.43% mean / 4.0% median | 40 held-out Malay sentences. Omar 16.78% / 12.60%, Gary 24.97% / 19.55%. Other voices and expression variants have no published CER. |
 
 Tell users:
 

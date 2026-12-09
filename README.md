@@ -134,8 +134,8 @@ Numbers below come from the published model cards. They are measured on the rele
 
 | Spec | Value |
 | --- | --- |
-| Inference parameters | 3.65 M (about 4 M) |
-| ONNX file | 8.06 MB, int8 weights with fp16 constants and generated DFT bases |
+| Weights in the ONNX | about 7.9 M (7,795,388 int8 weights, counted from the released file) |
+| ONNX file | 8.46 MB (8.06 MiB), int8 weights with fp16 constants and generated DFT bases |
 | Total model repo | about 8.7 MB including G2P, config and inference code |
 | Output | 24 kHz mono, float32 |
 | CPU speed | about 24x real time on one ONNX Runtime thread |
@@ -149,34 +149,43 @@ Measured with Whisper large-v3 on 40 held-out Malay sentences that were never us
 
 | Reference | Mean CER | Median CER |
 | --- | ---: | ---: |
-| Kucing student | 8.43% | 4.0% |
+| Kucing Elena (student) | 8.43% | 4.0% |
 | Teacher clips | 11.64% | 4.85% |
 
 ```mermaid
 xychart-beta
-    title "CER on 40 held-out Malay sentences (lower is better)"
+    title "Elena: CER on 40 held-out Malay sentences (lower is better)"
     x-axis ["Student mean", "Student median", "Teacher mean", "Teacher median"]
     y-axis "Character error rate (%)" 0 --> 12
     bar [8.43, 4.0, 11.64, 4.85]
 ```
 
-CER is not WER. Whisper transcription is an imperfect proxy for human listening. There is no published UTMOS or listening test for Kucing, and the expression variants have no separate CER score. An unmeasured cell means unknown, not zero.
+Per voice, on the same kind of 40-sentence test:
+
+| Voice | Mean CER | Median CER | Notes |
+| --- | ---: | ---: | --- |
+| Elena | 8.43% | 4.0% | Default voice. Teacher clips: 11.64% / 4.85%. |
+| Omar | 16.78% | 12.60% | Whisper reads low male pitch less reliably. Teacher clips: 12.01% / 4.13%. |
+| Gary | 24.97% | 19.55% | Androgynous high pitch is harder for Whisper. Teacher clips: 12.01% / 4.13%. |
+| Eda, Gita, Seri, Danial, Arif | not measured | not measured | No score published yet. |
+
+CER is not WER. Whisper transcription is an imperfect proxy for human listening, so listen to a voice before you ship it. There is no published UTMOS or listening test for Kucing, and the expression variants have no separate CER score. An unmeasured cell means unknown, not zero.
 
 ### Size in the Suarify family
 
-Both packages ship one ONNX file per voice. Kucing uses the lighter acoustic stack, Kecil carries about twice the parameters.
+Both packages ship one ONNX file per voice, and the files are almost the same size. The Kucing ONNX holds the same number of int8 weights as the Kecil one (7,795,388), so the two families are not different in parameter count.
 
-| Family | Inference parameters | ONNX file |
+| Family | Weights in the ONNX | ONNX file |
 | --- | ---: | ---: |
-| Kucing TTS | 3.65 M | 8.06 MB |
+| Kucing TTS | 7.9 M | 8.46 MB |
 | Kecil TTS | 7.9 M | 8.47 MB |
 
 ```mermaid
 xychart-beta
-    title "Inference parameters per voice (millions)"
+    title "Weights per voice (millions)"
     x-axis ["Kucing TTS", "Kecil TTS"]
     y-axis "Parameters (M)" 0 --> 10
-    bar [3.65, 7.9]
+    bar [7.9, 7.9]
 ```
 
 See [Kecil TTS](https://github.com/suarify/kecil-tts-js) for the other family.
@@ -194,9 +203,9 @@ Small open TTS models are plentiful, but published Malay voices are rare. Most t
 | sanoTTS heart-nano | 0.294 M | 337 KB int8 | 16 | No | GPL-3.0 project, MIT runtime |
 | sanoTTS amy | 1.46 M | 2.8 MB fp16 | 16 | No | GPL-3.0 project, MIT runtime |
 | TinyTTS | 1.62 M | 3.4 MB fp16 | English only | No | Apache-2.0 |
-| Kucing TTS | 3.65 M | 8.06 MB int8 | Bahasa Melayu | Yes | Apache-2.0 |
 | Inflect Nano v1 | 4.63 M | about 18 MB ONNX | English only | No | Apache-2.0 |
 | Kitten TTS 2 pico | 7.2 M | 8 MB int8 | 8 | No | Apache-2.0 |
+| Kucing TTS | 7.9 M | 8.46 MB int8 | Bahasa Melayu | Yes | Apache-2.0 |
 | Kecil TTS | 7.9 M | 8.47 MB int8 | Bahasa Melayu | Yes | CC BY 4.0 |
 | Kitten TTS nano 0.8 | 15 M | 25 MB int8 | English only | No | Apache-2.0 |
 | Piper | about 63 M | about 60 MB per voice | many locales | No | engine GPL-3.0, voices vary |
@@ -207,9 +216,9 @@ Figures come from each project's own README or model card. We did not rerun thei
 ```mermaid
 xychart-beta
     title "Inference parameters under 10 M (millions)"
-    x-axis ["sano nano", "sano amy", "TinyTTS", "Kucing", "Inflect", "Kitten pico", "Kecil"]
+    x-axis ["sano nano", "sano amy", "TinyTTS", "Inflect", "Kitten pico", "Kucing", "Kecil"]
     y-axis "Parameters (M)" 0 --> 10
-    bar [0.294, 1.46, 1.62, 3.65, 4.632, 7.2, 7.9]
+    bar [0.294, 1.46, 1.62, 4.632, 7.2, 7.9, 7.9]
 ```
 
 Piper and Kokoro are off this chart at about 63 M and 82 M. They are far larger and still have no Malay voice.
@@ -227,7 +236,7 @@ Recognition scores use Whisper large-v3 character error rate, shown as median / 
 
 | Model family | Measured CER | Notes |
 | --- | --- | --- |
-| Kucing TTS | 8.43% mean / 4.0% median | 40 held-out Malay sentences. Expression variants have no separate published CER score. |
+| Kucing TTS (Elena) | 8.43% mean / 4.0% median | 40 held-out Malay sentences. Omar 16.78% / 12.60%, Gary 24.97% / 19.55%. Other voices and expression variants have no published CER. |
 
 Caveats users should know:
 
