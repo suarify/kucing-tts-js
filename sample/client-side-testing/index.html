@@ -126,6 +126,8 @@
     .fx-preview { width:100%; margin-top:10px; }
     .voice-table { width:100%; border-collapse:collapse; font-size:.88rem; }
     .voice-table td { border-top:1px solid var(--line); padding:9px 6px; vertical-align:top; }
+    .voice-table .voice-cat, img.voice-cat { width:42px; height:48px; object-fit:contain; flex:none; border-radius:10px; background:#f8fbfb; border:1px solid var(--line); padding:2px; }
+    label.voice-pick { display:flex; align-items:center; gap:8px; }
     .chip { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.72rem; background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:2px 8px; margin:2px 3px 0 0; }
     /* syntax colors */
     .tok-keyword { color:#c792ea; } .tok-string { color:#c3e88d; } .tok-number { color:#f78c6c; }
@@ -293,7 +295,8 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </div>
 
       <div class="row">
-        <label><span data-i18n="speaker">Speaker</span>
+        <label class="voice-pick"><span data-i18n="speaker">Speaker</span>
+          <img id="voiceAvatar" class="voice-cat" src="./cat-personas/elena.webp" alt="" />
           <select id="voice" disabled>
             <option value="seri">Seri — soft female</option>
             <option value="arif">Arif — male</option>
@@ -584,6 +587,12 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     table.className = 'voice-table';
     for (const v of voices) {
       const tr = document.createElement('tr');
+      const avatarCell = document.createElement('td');
+      const cat = document.createElement('img');
+      cat.className = 'voice-cat';
+      cat.src = `./cat-personas/${v.key.replace('_expression', '')}.webp`;
+      cat.alt = '';
+      avatarCell.appendChild(cat);
       const name = document.createElement('td');
       name.innerHTML = `<b>${v.name}</b><br><span class="note">${v.sub}</span>`;
       const versions = document.createElement('td');
@@ -594,7 +603,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
         chip.title = ver.id;
         versions.appendChild(chip);
       }
-      tr.append(name, versions);
+      tr.append(avatarCell, name, versions);
       table.appendChild(tr);
     }
     $('voiceList').appendChild(table);
@@ -609,6 +618,12 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
       $('voice').appendChild(o);
     }
     $('voice').value = 'elena';
+    function updateVoiceAvatar() {
+      const a = $('voiceAvatar');
+      if (a) a.src = `./cat-personas/${($('voice').value || 'elena').replace('_expression', '')}.webp`;
+    }
+    updateVoiceAvatar();
+    $('voice').addEventListener('change', updateVoiceAvatar);
 
     // Expression is presented as a version, e.g. "Elena" or "Elena-with-expression".
     function fillVersions() {
