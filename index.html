@@ -311,7 +311,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
             <option value="gary">Gary — androgynous</option>
           </select>
         </label>
-        <label><span data-i18n="version">Version</span> <select id="version" disabled></select></label>
+        <label hidden><span data-i18n="version">Version</span> <select id="version" disabled></select></label>
         <label><span data-i18n="speed">Speed:</span> <span id="speedValue">1.0</span>
           <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" disabled />
         </label>
@@ -331,6 +331,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       <div class="generate-row">
         <label class="check"><input id="useStream" type="checkbox" checked /> <span data-i18n="stream">Stream (recommended)</span></label>
         <button id="generate" class="primary" disabled data-i18n="generate">Generate audio</button>
+        <button id="downloadMain" class="primary" disabled>⬇ Download WAV</button>
       </div>
 
       <div id="audioOut" class="audio-out" hidden>
@@ -623,6 +624,13 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
       o.value = key;
       o.textContent = `${v.name} — ${v.sub}`;
       $('voice').appendChild(o);
+      const ev = voices.find((x) => x.key === `${key}_expression`);
+      if (ev) {
+        const eo = document.createElement('option');
+        eo.value = `${key}_expression`;
+        eo.textContent = `${v.name}-with-expression (experimental)`;
+        $('voice').appendChild(eo);
+      }
     }
     $('voice').value = 'elena';
     function voiceBase() { return ($('voice').value || 'elena').replace('_expression', ''); }
@@ -640,9 +648,11 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
 
     // Expression is presented as a version, e.g. "Elena" or "Elena-with-expression".
     function fillVersions() {
-      const key = $('voice').value;
-      const base = voices.find((x) => x.key === key);
-      const exp = voices.find((x) => x.key === `${key}_expression`);
+      const key = $('voice').value || 'elena';
+      const expr = key.endsWith('_expression');
+      const baseKey = expr ? key.slice(0, -'_expression'.length) : key;
+      const base = voices.find((x) => x.key === baseKey) || voices.find((x) => x.key === 'elena');
+      const ev = voices.find((x) => x.key === `${baseKey}_expression`);
       $('version').innerHTML = '';
       const add = (id, label) => {
         const o = document.createElement('option');
@@ -651,11 +661,12 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
         $('version').appendChild(o);
       };
       add(base.versions[0].id, base.name);
-      if (exp) add(exp.versions[0].id, `${base.name}-with-expression (experimental)`);
+      if (ev) add(ev.versions[0].id, `${base.name}-with-expression (experimental)`);
+      $('version').value = expr && ev ? ev.versions[0].id : base.versions[0].id;
     }
 
     function isExpression() {
-      return ($('version').selectedOptions[0]?.textContent || '').includes('with-expression');
+      return ($('voice').value || '').endsWith('_expression');
     }
     const EX_EXP = [
       '[sedih] Aduh, sedihnya saya dengar berita tu...',
@@ -903,6 +914,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
     function playAndShow(audio, sampleRate) {
       lastAudio = audio;
       currentWav = encodeWav(audio, sampleRate);
+      $('downloadMain').disabled = false;
       $('player').src = URL.createObjectURL(new Blob([currentWav], { type: 'audio/wav' }));
       const player = $('player');
       player.pause();
@@ -970,7 +982,11 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
           continue;
         }
         if ($('useStream').checked) {
-          for await (const c of stream(item.text, { ...opts(), style: item.style })) chunks.push(c);
+          for await (const c of stream(item.text, { ...opts(), style: item.style })) {
+            chunks.push(c);
+            currentWav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);   // download works while streaming
+            $('downloadMain').disabled = false;
+          }
         } else {
           const r = await speak(item.text, { ...opts(), style: item.style });
           chunks.push(r.audio);
@@ -997,11 +1013,15 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         $('generate').disabled = false;
       }
     });
-    $('downloadIcon').addEventListener('click', () => {
+    function saveWav() {
       if (!currentWav) return log('Generate audio first.');
-      downloadWav(currentWav, { filename: 'kucing-tts.wav' });
-      log('Downloaded kucing-tts.wav');
-    });
+      const key = $('voice').value || 'elena';
+      const name = `kucing-tts-${key}.wav`;
+      downloadWav(currentWav, { filename: name });
+      log(`Downloaded ${name}`);
+    }
+    $('downloadIcon').addEventListener('click', saveWav);
+    $('downloadMain').addEventListener('click', saveWav);
 
     // ---- Try-it runners ----
     const TEST_TEXT = 'Selamat malam, ini ujian.';
