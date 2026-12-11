@@ -77,6 +77,7 @@
     .sub, .note, .muted { color:var(--muted); font-size:.88rem; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:18px; box-shadow:0 8px 26px #0a2b3a0d; }
     label { display:block; font-weight:500; font-size:.9rem; color:var(--muted); }
+    [hidden] { display:none!important; }   /* author label{display:block} beats the UA [hidden] rule, so force it */
     textarea, select, input[type=range] { width:100%; font:inherit; margin-top:6px; }
     textarea, select { padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-family:'Outfit',sans-serif; }
     textarea { min-height:104px; resize:vertical; }
